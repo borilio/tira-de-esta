@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 56" width="400" height="56">
+  <path d="M0 3Q100 39 200 3Q300 39 400 3" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <g transform="translate(30 28.2) rotate(-6)"><path d="M-5-5a5 5 0 1 1 7 4.600Q0 .8 0 3.500" fill="none" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/><circle cy="8.500" r="1.900" fill="#ffc93c"/></g>
+  <g transform="translate(65 32.8)"><path d="M-14-5C-8-8-3-5 0-3 3-5 8-8 14-5 15 3 10 7 5 6 3 5.500 1.500 3 0 3S-3 5.500-5 6C-10 7-15 3-14-5zM-9.500 0a2.800 2 0 1 0 5.600 0 2.800 2 0 1 0-5.600 0zM3.900 0a2.800 2 0 1 0 5.600 0 2.800 2 0 1 0-5.600 0z" fill="#ff8fb1" fill-rule="evenodd"/></g>
+  <g transform="translate(100 37) rotate(-6)"><path d="M-5-5a5 5 0 1 1 7 4.600Q0 .8 0 3.500" fill="none" stroke="#7fe3e0" stroke-width="3" stroke-linecap="round"/><circle cy="8.500" r="1.900" fill="#7fe3e0"/></g>
+  <g transform="translate(135 32.8)"><path d="M-14-5C-8-8-3-5 0-3 3-5 8-8 14-5 15 3 10 7 5 6 3 5.500 1.500 3 0 3S-3 5.500-5 6C-10 7-15 3-14-5zM-9.500 0a2.800 2 0 1 0 5.600 0 2.800 2 0 1 0-5.600 0zM3.900 0a2.800 2 0 1 0 5.600 0 2.800 2 0 1 0-5.600 0z" fill="#ffffff" fill-rule="evenodd"/></g>
+  <g transform="translate(170 28.2) rotate(-6)"><path d="M-5-5a5 5 0 1 1 7 4.600Q0 .8 0 3.500" fill="none" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/><circle cy="8.500" r="1.900" fill="#ffc93c"/></g>
+  <g transform="translate(230 26.2)"><path d="M-14-5C-8-8-3-5 0-3 3-5 8-8 14-5 15 3 10 7 5 6 3 5.500 1.500 3 0 3S-3 5.500-5 6C-10 7-15 3-14-5zM-9.500 0a2.800 2 0 1 0 5.600 0 2.800 2 0 1 0-5.600 0zM3.900 0a2.800 2 0 1 0 5.600 0 2.800 2 0 1 0-5.600 0z" fill="#ff8fb1" fill-rule="evenodd"/></g>
+  <g transform="translate(265 34.8) rotate(-6)"><path d="M-5-5a5 5 0 1 1 7 4.600Q0 .8 0 3.500" fill="none" stroke="#7fe3e0" stroke-width="3" stroke-linecap="round"/><circle cy="8.500" r="1.900" fill="#7fe3e0"/></g>
+  <g transform="translate(300 35)"><path d="M-14-5C-8-8-3-5 0-3 3-5 8-8 14-5 15 3 10 7 5 6 3 5.500 1.500 3 0 3S-3 5.500-5 6C-10 7-15 3-14-5zM-9.500 0a2.800 2 0 1 0 5.600 0 2.800 2 0 1 0-5.600 0zM3.900 0a2.800 2 0 1 0 5.600 0 2.800 2 0 1 0-5.600 0z" fill="#ffffff" fill-rule="evenodd"/></g>
+  <g transform="translate(335 34.8) rotate(-6)"><path d="M-5-5a5 5 0 1 1 7 4.600Q0 .8 0 3.500" fill="none" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/><circle cy="8.500" r="1.900" fill="#ffc93c"/></g>
+  <g transform="translate(370 26.2)"><path d="M-14-5C-8-8-3-5 0-3 3-5 8-8 14-5 15 3 10 7 5 6 3 5.500 1.500 3 0 3S-3 5.500-5 6C-10 7-15 3-14-5zM-9.500 0a2.800 2 0 1 0 5.600 0 2.800 2 0 1 0-5.600 0zM3.900 0a2.800 2 0 1 0 5.600 0 2.800 2 0 1 0-5.600 0z" fill="#ff8fb1" fill-rule="evenodd"/></g>
+</svg>

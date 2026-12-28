@@ -1,4 +1,8 @@
+import { ENLACES_CANJE } from './configuracion.js';
 import { aplicarColores, buscarPlataforma, OTRA } from './plataformas.js';
+import { buscarTema } from './temas.js';
+
+const DURACION_AVISO = 2500;
 
 const elemento = (id) => document.getElementById(id);
 
@@ -6,6 +10,7 @@ const elemento = (id) => document.getElementById(id);
 // la página entera en el regalo, o el recuadro de la vista previa.
 let lienzo;
 let urlImagen = '';
+let avisoCopiado;
 
 // Se llama una sola vez. Después, pintarTarjeta se puede repetir.
 export function iniciarTarjeta(elementoLienzo) {
@@ -15,11 +20,11 @@ export function iniciarTarjeta(elementoLienzo) {
 }
 
 export function pintarTarjeta(regalo) {
-  ponerTexto('tarjeta-titulo', regalo.para ? `${regalo.para}, tienes un regalo` : 'Tienes un regalo');
   ponerTexto('tarjeta-nombre', regalo.nombre);
   ponerTexto('tarjeta-mensaje', regalo.mensaje);
   ponerTexto('tarjeta-de', regalo.de ? `De parte de ${regalo.de}` : '');
 
+  aplicarTema(regalo.tema, regalo.para);
   aplicarPlataforma(regalo.plataforma);
   ponerImagen(regalo.imagen, regalo.nombre);
   ponerContenido(regalo);
@@ -29,6 +34,14 @@ export function pintarTarjeta(regalo) {
 function ponerTexto(id, texto) {
   elemento(id).textContent = texto;
   elemento(id).hidden = !texto;
+}
+
+function aplicarTema(id, para) {
+  const tema = buscarTema(id);
+  ponerTexto('tarjeta-titulo', tema.titulo(para));
+  elemento('tarjeta-adorno').src = tema.adorno;
+  lienzo.dataset.tema = tema.id;
+  lienzo.style.backgroundImage = `url("${tema.fondo}")`;
 }
 
 // Si no está en la lista, se muestra el nombre tal cual con el diseño genérico.
@@ -70,8 +83,10 @@ function ponerImagen(url, nombre) {
   }
 }
 
-function ponerContenido({ codigo, canje, entrega }) {
+function ponerContenido({ codigo, canje: canjePropio, sinCanje, entrega, plataforma }) {
   const conCodigo = Boolean(codigo);
+  // La dirección escrita al crear el regalo manda sobre la de la plataforma.
+  const canje = sinCanje ? '' : canjePropio || ENLACES_CANJE[buscarPlataforma(plataforma).id];
   elemento('revelado-codigo').hidden = !conCodigo;
   elemento('revelado-entrega').hidden = conCodigo;
   elemento('tarjeta-codigo').textContent = codigo ?? '';
@@ -89,6 +104,12 @@ async function copiarCodigo() {
   try {
     await navigator.clipboard.writeText(elemento('tarjeta-codigo').textContent);
     estado.textContent = 'Código copiado.';
+    elemento('copiar-codigo').classList.add('copiado');
+    clearTimeout(avisoCopiado);
+    avisoCopiado = setTimeout(() => {
+      estado.textContent = '';
+      elemento('copiar-codigo').classList.remove('copiado');
+    }, DURACION_AVISO);
   } catch {
     estado.textContent = 'No se ha podido copiar. Mantén pulsado el código para copiarlo a mano.';
   }

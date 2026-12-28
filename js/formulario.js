@@ -1,7 +1,10 @@
-import { FECHA_ACTUALIZACION, NOMBRE_VERSION, VERSION_WEB } from './configuracion.js';
+import { ENLACE_LARGO, ENLACES_CANJE, FECHA_ACTUALIZACION, IMAGEN_LARGA, NOMBRE_VERSION, VERSION_WEB } from './configuracion.js';
 import { codificarRegalo, limpiarUrl } from './enlace.js';
-import { aplicarColores, listarPlataformas, OTRA } from './plataformas.js';
+import { aplicarColores, buscarPlataforma, listarPlataformas, OTRA } from './plataformas.js';
+import { ponerBotonRellenar } from './pruebas.js';
+import { descargarQr, dibujarQr, imprimirQr } from './qr.js';
 import { iniciarTarjeta, pintarTarjeta } from './tarjeta.js';
+import { listarTemas } from './temas.js';
 
 const ESPERA_IMAGEN = 400;
 
@@ -11,10 +14,18 @@ const ENTREGA_EJEMPLO = 'Aquí saldrá cómo le llegará.';
 
 const ERROR_URL = 'El enlace no es válido. Tiene que empezar por https://';
 
-// El paso 3 es el enlace ya generado.
-const PASOS = [1, 2, 3];
+// Campos que se comprueban al salir de cada paso. El último es el enlace.
+const COMPROBAR = {
+  1: [],
+  2: ['imagen'],
+  3: ['codigo', 'entrega', 'canje'],
+  4: [],
+};
+const ULTIMO_PASO = 5;
 let pasoActual = 1;
+let pasoMaximo = 1; // El más avanzado al que se ha llegado
 let imagenPrevia = '';
+const propuestas = {}; // Último texto por defecto puesto en cada campo
 
 const elemento = (id) => document.getElementById(id);
 const valor = (campo) => elemento(`campo-${campo}`).value.trim();
@@ -23,45 +34,102 @@ export function iniciarFormulario() {
   const formulario = elemento('formulario');
   let temporizador;
 
-  crearBotonesPlataforma();
+  crearBotones();
+  crearBotonesCampo();
   prepararPrevia();
 
   formulario.addEventListener('input', (evento) => {
     if (evento.target.name === 'tipo') actualizarTipo();
-    if (evento.target.name === 'plataforma') actualizarPlataforma();
+    if (evento.target.name === 'plataforma' || evento.target.id === 'campo-otra') actualizarPlataforma();
     if (evento.target.getAttribute('aria-invalid')) ponerError(evento.target, '');
     if (evento.target.id === 'campo-imagen') {
       clearTimeout(temporizador);
-      temporizador = setTimeout(actualizarImagen, ESPERA_IMAGEN);
+      temporizador = setTimeout(actualizarImagen, evento.target.value ? ESPERA_IMAGEN : 0);
     }
+    medirImagen();
+    explicarCanje();
+    actualizarBotonesCampo();
     pintarPrevia();
   });
 
   formulario.addEventListener('submit', (evento) => {
     evento.preventDefault();
-    if (pasoActual === 1) terminarPaso1();
-    else generarEnlace();
+    avanzarHasta(pasoActual + 1);
   });
 
-  elemento('atras').addEventListener('click', () => irAPaso(1));
+  for (const boton of formulario.querySelectorAll('[data-atras]')) {
+    boton.addEventListener('click', () => irAPaso(pasoActual - 1));
+  }
+  for (const boton of botonesStepper()) {
+    boton.addEventListener('click', () => {
+      const destino = Number(boton.dataset.paso);
+      if (destino < pasoActual) irAPaso(destino);
+      if (destino > pasoActual) avanzarHasta(destino);
+    });
+  }
   elemento('editar').addEventListener('click', () => irAPaso(1));
   elemento('copiar-enlace').addEventListener('click', copiarEnlace);
+  ponerBotonRellenar(() => {
+    pasoMaximo = ULTIMO_PASO;
+    if (pasoActual === ULTIMO_PASO) generarEnlace();
+    actualizarStepper();
+  });
+  elemento('imprimir-qr').addEventListener('click', imprimirQr);
+  elemento('descargar-qr').addEventListener('click', () => descargarQr(elemento('qr')));
 
-  elemento('pie').textContent = `Versión ${VERSION_WEB} (${NOMBRE_VERSION}), actualizada el ${FECHA_ACTUALIZACION}`;
+  elemento('version').textContent = `Versión ${VERSION_WEB} "${NOMBRE_VERSION}" · ${FECHA_ACTUALIZACION}`;
 
   // Algunos navegadores conservan lo escrito al recargar.
+  actualizarStepper();
   actualizarTipo();
   actualizarPlataforma();
   actualizarImagen();
+  medirImagen();
+  explicarCanje();
+  actualizarBotonesCampo();
   pintarPrevia();
+}
+
+function botonesStepper() {
+  return elemento('stepper').querySelectorAll('button');
+}
+
+function actualizarStepper() {
+  for (const boton of botonesStepper()) {
+    const paso = Number(boton.dataset.paso);
+    const terminado = paso < pasoMaximo && paso !== pasoActual;
+
+    boton.disabled = paso > pasoMaximo;
+    boton.classList.toggle('terminado', terminado);
+    boton.querySelector('.numero').textContent = terminado ? '✓' : paso;
+    if (paso === pasoActual) boton.setAttribute('aria-current', 'step');
+    else boton.removeAttribute('aria-current');
+  }
 }
 
 // Lleva el foco al título para que los lectores de pantalla anuncien el paso.
 function irAPaso(paso) {
+  elemento(`paso-${pasoActual}`).hidden = true;
+  elemento(`paso-${paso}`).hidden = false;
   pasoActual = paso;
-  for (const numero of PASOS) elemento(`paso-${numero}`).hidden = numero !== paso;
+  pasoMaximo = Math.max(pasoMaximo, paso);
+  actualizarStepper();
   elemento(`titulo-paso-${paso}`).focus();
   window.scrollTo(0, 0);
+}
+
+// Comprueba los pasos anteriores al destino y se para en el primero que falle.
+function avanzarHasta(destino) {
+  for (let paso = 1; paso < destino; paso++) {
+    const campoConError = comprobarPaso(paso);
+    if (campoConError) {
+      if (paso !== pasoActual) irAPaso(paso);
+      campoConError.focus();
+      return;
+    }
+  }
+  if (destino === ULTIMO_PASO) generarEnlace();
+  irAPaso(destino);
 }
 
 function esConCodigo() {
@@ -74,32 +142,99 @@ function actualizarTipo() {
   elemento('bloque-entrega').hidden = esConCodigo();
 }
 
-function crearBotonesPlataforma() {
-  for (const plataforma of listarPlataformas()) {
-    const boton = document.createElement('label');
-    boton.className = 'plataforma';
-    aplicarColores(boton, plataforma);
-
-    const opcion = document.createElement('input');
-    opcion.type = 'radio';
-    opcion.name = 'plataforma';
-    opcion.value = plataforma.id;
-    boton.append(opcion);
-
-    if (plataforma.logo) {
-      const logo = document.createElement('img');
-      logo.src = plataforma.logo;
-      logo.alt = '';
-      boton.append(logo);
-    }
-
-    const nombre = document.createElement('span');
-    nombre.textContent = plataforma.nombre;
-    boton.append(nombre);
-
-    elemento('selector-plataforma').append(boton);
+function crearBotones() {
+  for (const tema of listarTemas()) {
+    const boton = crearBoton('tema', tema, tema.adorno);
+    boton.style.backgroundImage = `url("${tema.fondo}")`;
   }
-  elemento('selector-plataforma').querySelector('input').checked = true;
+  for (const plataforma of listarPlataformas()) {
+    aplicarColores(crearBoton('plataforma', plataforma, plataforma.logo), plataforma);
+  }
+}
+
+// Cada botón es una opción de formulario normal. La primera sale marcada.
+function crearBoton(grupo, { id, nombre }, dibujo) {
+  const selector = elemento(`selector-${grupo}`);
+  const boton = document.createElement('label');
+  boton.className = `opcion ${grupo}`;
+
+  const opcion = document.createElement('input');
+  opcion.type = 'radio';
+  opcion.name = grupo;
+  opcion.value = id;
+  opcion.checked = !selector.querySelector('input');
+  boton.append(opcion);
+
+  if (dibujo) {
+    const imagen = document.createElement('img');
+    imagen.src = dibujo;
+    imagen.alt = '';
+    boton.append(imagen);
+  }
+
+  const texto = document.createElement('span');
+  texto.textContent = nombre;
+  boton.append(texto);
+
+  selector.append(boton);
+  return boton;
+}
+
+// Añade a cada campo de texto una X que lo vacía. El de canje lleva además,
+// en el mismo sitio y solo si está vacío, un botón para recuperar su dirección.
+function crearBotonesCampo() {
+  for (const campo of elemento('formulario').querySelectorAll('.campo input, .campo textarea')) {
+    const caja = document.createElement('div');
+    caja.className = 'con-boton';
+    campo.replaceWith(caja);
+    caja.append(campo, crearBotonCampo(campo, 'borrar', `Borrar: ${textoEtiqueta(campo)}`, 'M6 6l12 12M18 6 6 18', () => ''));
+  }
+
+  const canje = elemento('campo-canje');
+  canje.after(crearBotonCampo(canje, 'restaurar', 'Restaurar la página de canje', 'M4 4v6h6M4.500 10A8.500 8.500 0 1 1 4 14', () => ENLACES_CANJE[plataformaElegida()]));
+}
+
+function crearBotonCampo(campo, clase, etiqueta, trazo, obtenerValor) {
+  const boton = document.createElement('button');
+  boton.type = 'button';
+  boton.className = `boton-campo ${clase}`;
+  boton.title = etiqueta;
+  boton.setAttribute('aria-label', etiqueta);
+  boton.append(crearIcono(trazo));
+  boton.addEventListener('click', () => {
+    campo.value = obtenerValor();
+    // Avisa como si se hubiera escrito a mano, para que se actualice todo.
+    campo.dispatchEvent(new Event('input', { bubbles: true }));
+    campo.focus();
+  });
+  return boton;
+}
+
+// Texto de la etiqueta del campo, sin el "(opcional)".
+function textoEtiqueta(campo) {
+  return document.querySelector(`label[for="${campo.id}"]`).firstChild.textContent.trim();
+}
+
+function crearIcono(trazo) {
+  const espacio = 'http://www.w3.org/2000/svg';
+  const icono = document.createElementNS(espacio, 'svg');
+  icono.setAttribute('class', 'icono');
+  icono.setAttribute('viewBox', '0 0 24 24');
+  icono.setAttribute('aria-hidden', 'true');
+  const linea = document.createElementNS(espacio, 'path');
+  linea.setAttribute('d', trazo);
+  icono.append(linea);
+  return icono;
+}
+
+function actualizarBotonesCampo() {
+  for (const caja of elemento('formulario').querySelectorAll('.con-boton')) {
+    const vacio = !caja.querySelector('input, textarea').value;
+    caja.querySelector('.borrar').hidden = vacio;
+
+    const restaurar = caja.querySelector('.restaurar');
+    if (restaurar) restaurar.hidden = !vacio || !ENLACES_CANJE[plataformaElegida()];
+  }
 }
 
 function plataformaElegida() {
@@ -107,7 +242,37 @@ function plataformaElegida() {
 }
 
 function actualizarPlataforma() {
-  elemento('bloque-otra').hidden = plataformaElegida() !== OTRA;
+  const id = plataformaElegida();
+  elemento('bloque-otra').hidden = id !== OTRA;
+
+  const nombre = id === OTRA ? valor('otra') : buscarPlataforma(id).nombre;
+  proponer('entrega', nombre ? `Te llegará a tu cuenta de ${nombre} en breve.` : 'Te llegará en breve.');
+  proponer('canje', ENLACES_CANJE[id] ?? '');
+}
+
+// Rellena un campo con un texto por defecto, sin pisar lo que se haya escrito a mano.
+// Si se ha vaciado, solo se vuelve a rellenar cuando es obligatorio.
+function proponer(nombreCampo, propuesta) {
+  const campo = elemento(`campo-${nombreCampo}`);
+  const intacto = campo.value === (propuestas[nombreCampo] ?? '');
+  if (intacto || (campo.required && !campo.value)) campo.value = propuesta;
+  propuestas[nombreCampo] = propuesta;
+}
+
+function explicarCanje() {
+  const automatico = ENLACES_CANJE[plataformaElegida()];
+  const { nombre } = buscarPlataforma(plataformaElegida());
+  const escrito = valor('canje');
+
+  let ayuda;
+  if (!escrito) {
+    ayuda = 'Escribe aquí la página donde se canjea el código para mostrar el botón de "Canjear".';
+  } else if (escrito === automatico) {
+    ayuda = `Es la página de canje de ${nombre}. Cámbiala si quieres personalizarla o si tienes otra. Borra su contenido para no mostrar el botón de "Canjear".`;
+  } else {
+    ayuda = 'El botón "Canjear" de la tarjeta llevará a esta página.';
+  }
+  elemento('ayuda-canje').textContent = ayuda;
 }
 
 // La vista previa es la tarjeta real, colocada junto al formulario.
@@ -132,6 +297,13 @@ function pintarPrevia() {
   pintarTarjeta(regalo);
 }
 
+// Avisa ya en este paso de que el enlace final puede salir largo.
+function medirImagen() {
+  const largo = valor('imagen').length;
+  elemento('contador-imagen').textContent = largo ? `${largo} caracteres` : '';
+  elemento('aviso-imagen').hidden = largo <= IMAGEN_LARGA;
+}
+
 function actualizarImagen() {
   const estado = elemento('estado-imagen');
   const texto = valor('imagen');
@@ -151,36 +323,34 @@ function ponerError(campo, mensaje) {
   else campo.removeAttribute('aria-invalid');
 }
 
-// Marca los errores y devuelve el primer campo que falla, si lo hay.
-function validar() {
-  const obligatorio = esConCodigo() ? 'codigo' : 'entrega';
-  const mensajes = { codigo: '', entrega: '', canje: '', imagen: '' };
-
-  if (!valor(obligatorio)) {
-    mensajes[obligatorio] = esConCodigo() ? 'Escribe el código.' : 'Explica cómo le llegará el regalo.';
+function buscarError(campo) {
+  const texto = valor(campo);
+  switch (campo) {
+    case 'codigo':
+      return esConCodigo() && !texto ? 'Escribe el código.' : '';
+    case 'entrega':
+      return !esConCodigo() && !texto ? 'Escribe un mensaje sobre la entrega.' : '';
+    case 'canje':
+      return esConCodigo() && texto && !limpiarUrl(texto) ? ERROR_URL : '';
+    default:
+      return texto && !limpiarUrl(texto) ? ERROR_URL : '';
   }
-  if (esConCodigo() && valor('canje') && !limpiarUrl(valor('canje'))) mensajes.canje = ERROR_URL;
-  if (valor('imagen') && !limpiarUrl(valor('imagen'))) mensajes.imagen = ERROR_URL;
-
-  for (const [campo, mensaje] of Object.entries(mensajes)) ponerError(elemento(`campo-${campo}`), mensaje);
-  return elemento('formulario').querySelector('[aria-invalid]');
 }
 
-function terminarPaso1() {
-  const campoConError = validar();
-  if (!campoConError) {
-    irAPaso(2);
-    return;
+// Marca los errores del paso y devuelve el primer campo que falla, si lo hay.
+function comprobarPaso(paso) {
+  let primero;
+  for (const campo of COMPROBAR[paso]) {
+    const mensaje = buscarError(campo);
+    ponerError(elemento(`campo-${campo}`), mensaje);
+    if (mensaje) primero ??= elemento(`campo-${campo}`);
   }
-
-  // Si el error está en "Más opciones", hay que abrirlo para que se vea.
-  const desplegable = campoConError.closest('details');
-  if (desplegable) desplegable.open = true;
-  campoConError.focus();
+  return primero;
 }
 
 function leerFormulario() {
   const regalo = {
+    tema: elemento('formulario').elements.tema.value,
     nombre: valor('nombre'),
     // Identificador de la lista, o el nombre escrito a mano.
     plataforma: plataformaElegida() === OTRA ? valor('otra') : plataformaElegida(),
@@ -191,7 +361,10 @@ function leerFormulario() {
   };
   if (esConCodigo()) {
     regalo.codigo = valor('codigo');
-    regalo.canje = limpiarUrl(valor('canje'));
+    // La dirección automática no se guarda: la tarjeta la toma de configuracion.js.
+    const automatica = valor('canje') === ENLACES_CANJE[plataformaElegida()];
+    regalo.canje = automatica ? '' : limpiarUrl(valor('canje'));
+    if (!valor('canje')) regalo.sinCanje = '1';
   } else {
     regalo.entrega = valor('entrega');
   }
@@ -204,8 +377,28 @@ function generarEnlace() {
 
   elemento('enlace-generado').value = enlace.href;
   elemento('previsualizar').href = enlace.href;
+  elemento('contador-enlace').textContent = `${enlace.href.length} caracteres`;
+  elemento('aviso-largo').hidden = enlace.href.length <= ENLACE_LARGO;
+  elemento('riesgo-enlace').textContent = esConCodigo() ? 'ver el código y canjear el regalo' : 'ver el regalo';
   elemento('estado-enlace').textContent = '';
-  irAPaso(3);
+  mostrarQr(enlace.href);
+}
+
+async function mostrarQr(enlace) {
+  const ayuda = elemento('ayuda-qr');
+  elemento('contenido-qr').hidden = true;
+
+  if (enlace.length > ENLACE_LARGO) {
+    ayuda.textContent = 'El enlace es demasiado largo para un QR que se lea bien. Acórtalo y aparecerá aquí.';
+    return;
+  }
+  try {
+    await dibujarQr(elemento('qr'), enlace);
+    ayuda.textContent = 'Imprímelo o descárgalo para regalar en mano. Al escanearlo se abre el regalo.';
+    elemento('contenido-qr').hidden = false;
+  } catch {
+    ayuda.textContent = 'No se ha podido crear el QR. Recarga la página e inténtalo otra vez.';
+  }
 }
 
 async function copiarEnlace() {

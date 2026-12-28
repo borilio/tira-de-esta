@@ -14,12 +14,12 @@ const PLATAFORMAS = {
   nintendo: { nombre: 'Nintendo', claro: '#e60012', color: '#b0000e', oscuro: '#4a0006' },
 };
 
-// Diseño genérico, sin logo.
+// Diseño genérico, sin logo. Es el que sale por defecto.
 export const OTRA = 'otra';
-const GENERICA = { nombre: 'Otra', claro: '#8b3fd1', color: '#5f2596', oscuro: '#2a0f47' };
+const GENERICA = { nombre: 'Genérica', claro: '#8b3fd1', color: '#5f2596', oscuro: '#2a0f47' };
 
 export function listarPlataformas() {
-  return Object.keys(PLATAFORMAS).map(buscarPlataforma).concat(buscarPlataforma(OTRA));
+  return [OTRA, ...Object.keys(PLATAFORMAS)].map(buscarPlataforma);
 }
 
 // Si no está en la lista, por ejemplo porque se escribió a mano, devuelve la genérica.

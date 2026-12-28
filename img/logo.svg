@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Lazo con una punta más larga, de la que se tira -->
+  <g fill="none" stroke="#ffc93c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M16 10C12 3 3 2 3 9s9 6 13 1z"/>
+    <path d="M16 10c4-7 13-8 13-1s-9 6-13 1z"/>
+    <path d="M14 12 9 21"/>
+    <path d="m18 12 4 12"/>
+  </g>
+  <circle cx="22.700" cy="27" r="3" fill="none" stroke="#ff8fb1" stroke-width="2.500"/>
+  <circle cx="16" cy="10.500" r="3" fill="#ff8fb1"/>
+</svg>

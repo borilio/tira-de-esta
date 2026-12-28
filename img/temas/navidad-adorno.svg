@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 56" width="400" height="56">
+  <path d="M0 3Q100 39 200 3Q300 39 400 3" fill="none" stroke="#12351f" stroke-width="3"/>
+  <g transform="translate(20 9.5) rotate(16.1)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#ff5a4f" stroke="#fff" stroke-opacity=".6"/></g>
+  <g transform="translate(50 16.5) rotate(10.2)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#ffd23f" stroke="#fff" stroke-opacity=".6"/></g>
+  <g transform="translate(80 20.3) rotate(4.1)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#4fd17a" stroke="#fff" stroke-opacity=".6"/></g>
+  <g transform="translate(110 20.8) rotate(-2.1)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#5ab8ff" stroke="#fff" stroke-opacity=".6"/></g>
+  <g transform="translate(140 18.1) rotate(-8.2)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#ff5a4f" stroke="#fff" stroke-opacity=".6"/></g>
+  <g transform="translate(170 12.2) rotate(-14.1)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#ffd23f" stroke="#fff" stroke-opacity=".6"/></g>
+  <g transform="translate(230 12.2) rotate(14.1)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#4fd17a" stroke="#fff" stroke-opacity=".6"/></g>
+  <g transform="translate(260 18.1) rotate(8.2)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#5ab8ff" stroke="#fff" stroke-opacity=".6"/></g>
+  <g transform="translate(290 20.8) rotate(2.1)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#ff5a4f" stroke="#fff" stroke-opacity=".6"/></g>
+  <g transform="translate(320 20.3) rotate(-4.1)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#ffd23f" stroke="#fff" stroke-opacity=".6"/></g>
+  <g transform="translate(350 16.5) rotate(-10.2)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#4fd17a" stroke="#fff" stroke-opacity=".6"/></g>
+  <g transform="translate(380 9.5) rotate(-16.1)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#5ab8ff" stroke="#fff" stroke-opacity=".6"/></g>
+</svg>

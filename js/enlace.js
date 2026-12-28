@@ -11,6 +11,7 @@ const LECTORES = {
 
 // Nombre de cada campo, su clave corta en el JSON y su longitud máxima.
 const TEXTOS = {
+  tema: { clave: 't', maximo: 20 },
   codigo: { clave: 'c', maximo: 200 },
   entrega: { clave: 'e', maximo: 500 },
   nombre: { clave: 'n', maximo: 100 },
@@ -18,6 +19,7 @@ const TEXTOS = {
   para: { clave: 'p', maximo: 60 },
   de: { clave: 'd', maximo: 60 },
   mensaje: { clave: 'm', maximo: 600 },
+  sinCanje: { clave: 's', maximo: 1 }, // "1" si no se quiere el botón Canjear
 };
 
 const URLS = {
