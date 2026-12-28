@@ -856,9 +856,16 @@ textarea {
   text-align: center;
 }
 
+/* Mismo recuadro que el código */
 .entrega {
   position: relative;
   margin-top: 0.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radio);
+  background: var(--blanco);
+  color: var(--oscuro);
+  font-weight: 600;
+  text-align: center;
 }
 
 .entrega p {
