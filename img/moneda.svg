@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- Moneda para rascar, como las de los juegos de plataformas. La luz viene de
+       arriba a la izquierda. -->
+  <defs>
+    <linearGradient id="borde" x1=".15" y1=".1" x2=".85" y2=".9">
+      <stop offset="0" stop-color="#fff6a8"/>
+      <stop offset=".45" stop-color="#ffd21e"/>
+      <stop offset="1" stop-color="#f59b00"/>
+    </linearGradient>
+    <linearGradient id="escalon" x1=".15" y1=".1" x2=".85" y2=".9">
+      <stop offset="0" stop-color="#b86a00"/>
+      <stop offset="1" stop-color="#fff3a0"/>
+    </linearGradient>
+    <linearGradient id="centro" x1=".15" y1=".1" x2=".85" y2=".9">
+      <stop offset="0" stop-color="#f5a800"/>
+      <stop offset="1" stop-color="#ffd83a"/>
+    </linearGradient>
+  </defs>
+  <!-- Contorno, borde ancho y centro hundido -->
+  <circle cx="24" cy="24" r="23.5" fill="#9a5200"/>
+  <circle cx="24" cy="24" r="22.2" fill="url(#borde)"/>
+  <circle cx="24" cy="24" r="17" fill="url(#escalon)"/>
+  <circle cx="24" cy="24" r="15.6" fill="url(#centro)"/>
+  <!-- Barra en relieve: sombra, luz y frente -->
+  <rect x="21.4" y="13.9" width="8" height="23" rx="2" fill="#b86a00"/>
+  <rect x="18.8" y="11.3" width="8" height="23" rx="2" fill="#fffbd6"/>
+  <rect x="20" y="12.5" width="8" height="23" rx="1.6" fill="#ffd21e"/>
+  <!-- Brillo -->
+  <path d="M5.1 18.9A19.6 19.6 0 0 1 14.2 7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="18" cy="5.4" r="1.1" fill="#fff"/>
+</svg>

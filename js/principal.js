@@ -22,8 +22,8 @@ if (estado === 'vacio') {
 } else if (estado === 'correcto') {
   iniciarTarjeta(document.body);
   pintarTarjeta(regalo);
-  prepararRevelado(regalo);
   mostrarVista('tarjeta');
+  prepararRevelado(regalo);
 } else {
   document.title = 'TiraDeEsta: No se puede abrir el regalo';
   document.getElementById('mensaje-error').textContent = ERRORES[estado];

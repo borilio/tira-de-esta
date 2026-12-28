@@ -258,8 +258,6 @@
       </div>
 
       <div class="cupon">
-        <button id="descubrir" type="button" class="boton" hidden>Descubrir código</button>
-
         <div id="revelado" tabindex="-1">
           <div id="revelado-codigo" hidden>
             <p class="etiqueta">Tu código</p>
@@ -279,9 +277,13 @@
 
           <div id="revelado-entrega" hidden>
             <p class="etiqueta">Cómo te llegará</p>
-            <p id="tarjeta-entrega" class="entrega"></p>
+            <div class="entrega">
+              <p id="tarjeta-entrega"></p>
+            </div>
           </div>
         </div>
+
+        <button id="descubrir" type="button" class="boton boton-secundario descubrir" hidden>Rascar por mí</button>
       </div>
     </article>
   </main>

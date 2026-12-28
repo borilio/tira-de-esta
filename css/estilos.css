@@ -846,7 +846,11 @@ textarea {
 }
 
 .entrega {
+  position: relative;
   margin-top: 0.5rem;
+}
+
+.entrega p {
   white-space: pre-wrap;
 }
 
@@ -858,6 +862,89 @@ textarea {
   border-color: var(--blanco);
   background: var(--blanco);
   color: var(--oscuro);
+}
+
+.tarjeta .boton-secundario {
+  background: transparent;
+  color: var(--blanco);
+}
+
+/* Capa de rascar. El dedo no desplaza la página mientras está encima. La sombra
+   sigue el borde de lo rascado y le da grosor a la plata. */
+.rasca {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radio);
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 50%));
+  cursor: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Hace de cursor sobre la capa. Lo que sigue al dedo es su canto de abajo a la
+   izquierda, para que no tape lo que va rascando. En píxeles, como el texto
+   "Rasca aquí", que tiene al lado mientras espera. */
+.moneda {
+  position: absolute;
+  top: calc(50% + 17px);
+  left: calc(50% - 75px);
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  margin: -41px 0 0 -7px;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 45%));
+  transform-origin: 7px 41px;
+  pointer-events: none;
+}
+
+/* La capa y la moneda, al terminar */
+.fuera {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+/* Hasta que se descubre, solo se ve la capa */
+.por-descubrir .copiar,
+.por-descubrir .canjear,
+.por-descubrir #destino-canje,
+.por-descubrir #estado-codigo {
+  display: none;
+}
+
+/* Sitio de sobra para rascar. Se mantiene después, para que el código no se mueva */
+.por-descubrir .codigo,
+.por-descubrir .entrega,
+.descubierto .codigo,
+.descubierto .entrega {
+  display: grid;
+  align-items: center;
+  min-height: 6.5rem;
+}
+
+.descubrir {
+  margin-top: 0.75rem;
+}
+
+/* Mientras la moneda rasca sola */
+.descubrir:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Virutas y confeti, por encima de toda la página */
+.particulas {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .tarjeta .boton:hover {
@@ -891,7 +978,70 @@ textarea {
     }
   }
 
-  .revelado {
+  /* Hasta que se empieza a rascar, un brillo cruza la capa y luego la moneda
+     hace el gesto. Si se mueve con el ratón, lleva estilos propios y se para. */
+  .sin-empezar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: var(--radio);
+    background: linear-gradient(115deg, transparent 42%, rgb(255 255 255 / 80%) 50%, transparent 58%) 100% 0 / 300% 100%;
+    pointer-events: none;
+    animation: brillo 3.5s ease-in-out infinite;
+  }
+
+  @keyframes brillo {
+    40%,
+    to {
+      background-position: 0 0;
+    }
+  }
+
+  .sin-empezar .moneda:not([style]) {
+    animation: invitar 3.5s ease-in-out infinite;
+  }
+
+  @keyframes invitar {
+    50%,
+    90% {
+      translate: 0 0;
+      rotate: 0deg;
+    }
+
+    58%,
+    74% {
+      translate: 12px -8px;
+      rotate: 10deg;
+    }
+
+    66%,
+    82% {
+      translate: -6px 4px;
+      rotate: -6deg;
+    }
+  }
+
+  /* Al terminar, la moneda se cae */
+  .moneda.fuera {
+    translate: 20px 70px;
+    rotate: 160deg;
+    transition: translate 0.45s ease-in, rotate 0.45s ease-in, opacity 0.45s ease-in;
+  }
+
+  .descubierto .codigo p {
+    animation: premio 0.6s ease-out;
+  }
+
+  @keyframes premio {
+    40% {
+      transform: scale(1.18);
+    }
+  }
+
+  .descubierto .copiar,
+  .descubierto .canjear,
+  .descubierto #destino-canje {
     animation: aparecer 0.35s ease-out;
   }
 
