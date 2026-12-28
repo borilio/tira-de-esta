@@ -633,6 +633,7 @@ textarea {
 }
 
 .tarjeta :focus-visible,
+.crear-tuyo :focus-visible,
 .vista-caja :focus-visible {
   outline-color: var(--blanco);
 }
@@ -967,6 +968,27 @@ textarea {
 .tarjeta .boton:hover {
   filter: none;
   text-decoration: underline;
+}
+
+/* Debajo de la tarjeta. Sale al descubrir el regalo, para no distraer antes. */
+.crear-tuyo {
+  margin-top: 1.25rem;
+  color: var(--blanco);
+  font-size: 0.875rem;
+  text-align: center;
+  transition: opacity 0.6s 2s, visibility 0s 2s; /* Primero, el protagonismo es del código */
+}
+
+.crear-tuyo a {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  color: inherit;
+  font-weight: 600;
+}
+
+.vista:has(.por-descubrir) .crear-tuyo {
+  opacity: 0;
+  visibility: hidden;
 }
 
 /* Caja de regalo, antes de la tarjeta. Va por encima y sin fondo, para que la
