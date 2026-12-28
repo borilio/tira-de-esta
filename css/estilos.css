@@ -360,7 +360,7 @@ textarea {
 
 .tema img {
   width: 100%;
-  aspect-ratio: 400 / 56;
+  aspect-ratio: 400 / 84;
   border-radius: var(--radio) var(--radio) 0 0;
 }
 
@@ -404,6 +404,13 @@ textarea {
 
 .contador {
   text-align: right;
+}
+
+/* Aviso de copiado a la izquierda y contador a la derecha */
+.bajo-campo {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .alerta {
@@ -533,10 +540,24 @@ textarea {
 
 .pie-marca {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.625rem;
-  margin-bottom: 0.5rem;
+  gap: 0.5rem 0.625rem;
   color: var(--blanco);
+}
+
+.pildora {
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: #ffc93c;
+  color: var(--tinta);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.actualizacion {
+  color: #9aa6c3;
+  font-size: 0.75rem;
 }
 
 .pie-marca img {
@@ -574,6 +595,10 @@ textarea {
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.icono-fino {
+  stroke-width: 2;
 }
 
 .boton:hover {
@@ -684,13 +709,15 @@ textarea {
   transform: scale(1.2);
 }
 
-/* Adorno del tema, de lado a lado en el borde superior */
+/* Adorno del tema, de lado a lado en el borde superior. El dibujo tiene un
+   tercio libre abajo para el resplandor de las luces: el margen de abajo lo
+   descuenta, para que la tarjeta no crezca. */
 .adorno {
   display: block;
   width: calc(100% + 2.5rem);
   max-width: none;
-  margin: -1.25rem -1.25rem 0.75rem;
-  aspect-ratio: 400 / 56;
+  margin: -1.25rem -1.25rem calc(0.575rem - 7%);
+  aspect-ratio: 400 / 84;
 }
 
 /* La altura mínima es la del logo, para que mida igual cuando no hay */
@@ -891,6 +918,10 @@ textarea {
 }
 
 @media (min-width: 40rem) {
+  .actualizacion {
+    margin-left: auto;
+  }
+
   .vista {
     padding-top: 3rem;
   }
@@ -927,9 +958,14 @@ textarea {
   }
 
   .pie-contenido {
-    grid-template-columns: 1fr 1.5fr 1.5fr;
-    gap: 3rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem 3rem;
   }
+
+  .pie-marca {
+    grid-column: 1 / -1;
+  }
+
 
   .editor {
     padding: 3rem 2rem;

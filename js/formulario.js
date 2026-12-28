@@ -7,6 +7,7 @@ import { iniciarTarjeta, pintarTarjeta } from './tarjeta.js';
 import { listarTemas } from './temas.js';
 
 const ESPERA_IMAGEN = 400;
+const DURACION_AVISO = 2500;
 
 // Lo que enseña la vista previa mientras falta el campo obligatorio.
 const CODIGO_EJEMPLO = 'ABCD-1234-EFGH';
@@ -25,6 +26,7 @@ const ULTIMO_PASO = 5;
 let pasoActual = 1;
 let pasoMaximo = 1; // El más avanzado al que se ha llegado
 let imagenPrevia = '';
+let avisoCopiado;
 const propuestas = {}; // Último texto por defecto puesto en cada campo
 
 const elemento = (id) => document.getElementById(id);
@@ -77,7 +79,8 @@ export function iniciarFormulario() {
   elemento('imprimir-qr').addEventListener('click', imprimirQr);
   elemento('descargar-qr').addEventListener('click', () => descargarQr(elemento('qr')));
 
-  elemento('version').textContent = `Versión ${VERSION_WEB} "${NOMBRE_VERSION}" · ${FECHA_ACTUALIZACION}`;
+  elemento('version').textContent = `v${VERSION_WEB} · ${NOMBRE_VERSION}`;
+  elemento('fecha-version').textContent = FECHA_ACTUALIZACION;
 
   // Algunos navegadores conservan lo escrito al recargar.
   actualizarStepper();
@@ -407,6 +410,12 @@ async function copiarEnlace() {
   try {
     await navigator.clipboard.writeText(campo.value);
     estado.textContent = 'Enlace copiado.';
+    elemento('copiar-enlace').classList.add('copiado');
+    clearTimeout(avisoCopiado);
+    avisoCopiado = setTimeout(() => {
+      estado.textContent = '';
+      elemento('copiar-enlace').classList.remove('copiado');
+    }, DURACION_AVISO);
   } catch {
     campo.focus();
     campo.select();

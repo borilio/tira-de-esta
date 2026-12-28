@@ -16,7 +16,7 @@ function mostrarVista(nombre) {
 const { estado, regalo } = leerRegalo(location.hash);
 
 if (estado === 'vacio') {
-  document.title = 'Crea un regalo';
+  document.title = 'TiraDeEsta: Crea un regalo';
   iniciarFormulario();
   mostrarVista('formulario');
 } else if (estado === 'correcto') {
@@ -25,7 +25,7 @@ if (estado === 'vacio') {
   prepararRevelado(regalo);
   mostrarVista('tarjeta');
 } else {
-  document.title = 'No se puede abrir el regalo';
+  document.title = 'TiraDeEsta: No se puede abrir el regalo';
   document.getElementById('mensaje-error').textContent = ERRORES[estado];
   mostrarVista('error');
 }

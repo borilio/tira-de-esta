@@ -3,6 +3,7 @@ import { aplicarColores, buscarPlataforma, OTRA } from './plataformas.js';
 import { buscarTema } from './temas.js';
 
 const DURACION_AVISO = 2500;
+const SIN_ANIMACIONES = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const elemento = (id) => document.getElementById(id);
 
@@ -39,7 +40,11 @@ function ponerTexto(id, texto) {
 function aplicarTema(id, para) {
   const tema = buscarTema(id);
   ponerTexto('tarjeta-titulo', tema.titulo(para));
-  elemento('tarjeta-adorno').src = tema.adorno;
+
+  // Solo se cambia si es otro: volver a ponerlo reiniciaría la animación.
+  const adorno = SIN_ANIMACIONES ? tema.adorno : tema.adornoAnimado;
+  if (elemento('tarjeta-adorno').getAttribute('src') !== adorno) elemento('tarjeta-adorno').src = adorno;
+
   lienzo.dataset.tema = tema.id;
   lienzo.style.backgroundImage = `url("${tema.fondo}")`;
 }

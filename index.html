@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tienes un regalo</title>
+  <title>TiraDeEsta: Tienes un regalo</title>
   <meta name="description" content="Ábrelo para descubrir qué es.">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
@@ -14,6 +14,7 @@
   <meta property="og:title" content="Tienes un regalo">
   <meta property="og:description" content="Ábrelo para descubrir qué es.">
 
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">
   <script type="module" src="js/principal.js"></script>
 </head>
@@ -161,8 +162,17 @@
       <section id="paso-5" class="resultado" aria-labelledby="titulo-paso-5" hidden>
         <h2 id="titulo-paso-5" tabindex="-1">Tu enlace está listo</h2>
         <label for="enlace-generado">Enlace del regalo</label>
-        <input id="enlace-generado" type="text" readonly aria-describedby="contador-enlace">
-        <p id="contador-enlace" class="ayuda contador"></p>
+        <div class="con-boton">
+          <input id="enlace-generado" type="text" readonly aria-describedby="contador-enlace">
+          <button id="copiar-enlace" type="button" class="boton-campo" aria-label="Copiar enlace" title="Copiar enlace">
+            <svg class="icono icono-fino icono-copiar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg>
+            <svg class="icono icono-fino icono-hecho" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+          </button>
+        </div>
+        <div class="bajo-campo">
+          <p id="estado-enlace" class="ayuda" role="status"></p>
+          <p id="contador-enlace" class="ayuda contador"></p>
+        </div>
         <div id="aviso-largo" class="alerta" hidden>
           <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v5M12 18v.01"/></svg>
           <div>
@@ -178,11 +188,9 @@
           </div>
         </div>
         <div class="acciones">
-          <button id="copiar-enlace" type="button" class="boton">Copiar enlace</button>
-          <a id="previsualizar" class="boton boton-secundario" target="_blank" rel="noopener noreferrer">Previsualizar</a>
-          <button id="editar" type="button" class="boton boton-secundario">Volver a editar</button>
+          <a id="previsualizar" class="boton boton-secundario" target="_blank" rel="noopener noreferrer"><svg class="icono icono-fino" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg> Previsualizar</a>
+          <button id="editar" type="button" class="boton boton-secundario"><svg class="icono icono-fino" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-5L16 4l4 4L9 19zM13 7l4 4"/></svg> Volver a editar</button>
         </div>
-        <p id="estado-enlace" class="ayuda" role="status"></p>
 
         <div class="bloque-qr">
           <h3>Código QR</h3>
@@ -190,8 +198,8 @@
           <div id="contenido-qr" hidden>
             <canvas id="qr" class="qr" role="img" aria-label="Código QR con el enlace del regalo"></canvas>
             <div class="acciones">
-              <button id="imprimir-qr" type="button" class="boton boton-secundario">Imprimir</button>
-              <button id="descargar-qr" type="button" class="boton boton-secundario">Descargar</button>
+              <button id="imprimir-qr" type="button" class="boton boton-secundario"><svg class="icono icono-fino" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H3V8h18v9h-4M7 14h10v7H7z"/></svg> Imprimir</button>
+              <button id="descargar-qr" type="button" class="boton boton-secundario"><svg class="icono icono-fino" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg> Descargar</button>
             </div>
           </div>
         </div>
@@ -205,12 +213,11 @@
 
     <footer class="pie">
       <div class="pie-contenido">
-        <div>
-          <div class="pie-marca">
-            <img src="img/logo.svg" alt="">
-            <p class="nombre-web">TiraDeEsta</p>
-          </div>
-          <p id="version"></p>
+        <div class="pie-marca">
+          <img src="img/logo.svg" alt="">
+          <p class="nombre-web">TiraDeEsta</p>
+          <p id="version" class="pildora"></p>
+          <p class="actualizacion">Última actualización: <time id="fecha-version"></time></p>
         </div>
 
         <section aria-labelledby="titulo-privacidad">

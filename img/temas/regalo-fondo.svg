@@ -1,10 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" opacity=".16">
-  <g transform="translate(40 40)"><path d="M0 -14L3.7 -5.1L13.3 -4.3L6 1.9L8.2 11.3L0 6.3L-8.2 11.3L-6 1.9L-13.3 -4.3L-3.7 -5.1z" fill="#fff"/></g>
-  <g transform="translate(150 30) rotate(25)"><path d="M-16 0q5-9 10.700 0t10.700 0 10.700 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
-  <g transform="translate(210 95) rotate(18)"><path d="M0 -9L2.4 -3.3L8.6 -2.8L3.9 1.3L5.3 7.3L0 4L-5.3 7.3L-3.9 1.3L-8.6 -2.8L-2.4 -3.3z" fill="#fff"/></g>
-  <g transform="translate(95 110) rotate(75)"><path d="M-16 0q5-9 10.700 0t10.700 0 10.700 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
-  <g transform="translate(30 165) rotate(36)"><path d="M0 -14L3.7 -5.1L13.3 -4.3L6 1.9L8.2 11.3L0 6.3L-8.2 11.3L-6 1.9L-13.3 -4.3L-3.7 -5.1z" fill="#fff"/></g>
-  <g transform="translate(165 165) rotate(125)"><path d="M-16 0q5-9 10.700 0t10.700 0 10.700 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
-  <g transform="translate(100 215) rotate(54)"><path d="M0 -9L2.4 -3.3L8.6 -2.8L3.9 1.3L5.3 7.3L0 4L-5.3 7.3L-3.9 1.3L-8.6 -2.8L-2.4 -3.3z" fill="#fff"/></g>
-  <g transform="translate(222 212) rotate(175)"><path d="M-16 0q5-9 10.700 0t10.700 0 10.700 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <g id="lazo" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="#fff" fill-opacity=".45">
+      <path d="M0 0C-4-7-13-8-13-1S-4 5 0 0zM0 0C4-7 13-8 13-1S4 5 0 0z"/>
+      <path d="M-1.5 2-6 12M1.5 2 6 12" fill="none"/>
+      <circle r="2.8" fill-opacity="1"/>
+    </g>
+    <g id="paquete" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="#fff" fill-opacity=".45">
+      <path d="M-11-1H11V13H-11z"/>
+      <path d="M-13-6H13V-1H-13z"/>
+      <path d="M-2.5-6h5V13h-5z" stroke="none" fill-opacity=".8"/>
+      <path d="M0-6C-3-13-10-14-9.500-9S-3-6 0-6zM0-6C3-13 10-14 9.500-9S3-6 0-6z"/>
+    </g>
+    <path id="estrella" d="M0 -14L3.7 -5.1L13.3 -4.3L6 1.9L8.2 11.3L0 6.3L-8.2 11.3L-6 1.9L-13.3 -4.3L-3.7 -5.1z" fill="#fff" fill-opacity=".75"/>
+    <path id="serpentina" d="M-16 0q5.300-9 10.700 0t10.700 0 10.700 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-opacity=".75"/>
+  </defs>
+  <g opacity=".22">
+    <use href="#lazo" transform="translate(46 44) rotate(-10) scale(1.6)"/>
+    <use href="#lazo" transform="translate(186 146) rotate(12) scale(1.6)"/>
+    <use href="#paquete" transform="translate(146 36) rotate(8) scale(1.25)"/>
+    <use href="#paquete" transform="translate(40 146) rotate(-10) scale(1.25)"/>
+    <use href="#paquete" transform="translate(122 208) rotate(6) scale(1.25)"/>
+    <use href="#estrella" transform="translate(104 96) rotate(0)"/>
+    <use href="#estrella" transform="translate(210 84) rotate(15) scale(0.65)"/>
+    <use href="#estrella" transform="translate(208 214) rotate(-10) scale(0.85)"/>
+    <use href="#estrella" transform="translate(68 204) rotate(20) scale(0.6)"/>
+    <use href="#serpentina" transform="translate(206 30) rotate(25)"/>
+    <use href="#serpentina" transform="translate(112 150) rotate(-20)"/>
+    <use href="#serpentina" transform="translate(28 96) rotate(35)"/>
+  </g>
 </svg>

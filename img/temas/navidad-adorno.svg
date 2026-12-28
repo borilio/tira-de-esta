@@ -1,15 +1,134 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 56" width="400" height="56">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 84" width="400" height="84">
+  <defs>
+    <!-- La luz es la propia bombilla desenfocada: un resplandor corto e intenso y otro amplio y suave -->
+    <filter id="cerca" x="-150%" y="-100%" width="400%" height="300%"><feGaussianBlur stdDeviation="2"/></filter>
+    <filter id="lejos" x="-250%" y="-150%" width="600%" height="400%"><feGaussianBlur stdDeviation="5.500"/></filter>
+    <path id="cristal" d="M0 29C-3 26-7.500 19-7 12.500-6.500 8-4 6 0 6S6.500 8 7 12.500C7.500 19 3 26 0 29z"/>
+    <path id="brillo" d="M-3.800 11q-1 4 .8 8" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-opacity=".85"/>
+    <g id="casquillo">
+      <path d="M-4-1.500h8v8h-8z" fill="#12351f"/>
+      <path d="M-4 1.500h8M-4 4h8" stroke="#3f7a55"/>
+    </g>
+  </defs>
   <path d="M0 3Q100 39 200 3Q300 39 400 3" fill="none" stroke="#12351f" stroke-width="3"/>
-  <g transform="translate(20 9.5) rotate(16.1)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#ff5a4f" stroke="#fff" stroke-opacity=".6"/></g>
-  <g transform="translate(50 16.5) rotate(10.2)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#ffd23f" stroke="#fff" stroke-opacity=".6"/></g>
-  <g transform="translate(80 20.3) rotate(4.1)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#4fd17a" stroke="#fff" stroke-opacity=".6"/></g>
-  <g transform="translate(110 20.8) rotate(-2.1)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#5ab8ff" stroke="#fff" stroke-opacity=".6"/></g>
-  <g transform="translate(140 18.1) rotate(-8.2)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#ff5a4f" stroke="#fff" stroke-opacity=".6"/></g>
-  <g transform="translate(170 12.2) rotate(-14.1)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#ffd23f" stroke="#fff" stroke-opacity=".6"/></g>
-  <g transform="translate(230 12.2) rotate(14.1)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#4fd17a" stroke="#fff" stroke-opacity=".6"/></g>
-  <g transform="translate(260 18.1) rotate(8.2)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#5ab8ff" stroke="#fff" stroke-opacity=".6"/></g>
-  <g transform="translate(290 20.8) rotate(2.1)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#ff5a4f" stroke="#fff" stroke-opacity=".6"/></g>
-  <g transform="translate(320 20.3) rotate(-4.1)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#ffd23f" stroke="#fff" stroke-opacity=".6"/></g>
-  <g transform="translate(350 16.5) rotate(-10.2)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#4fd17a" stroke="#fff" stroke-opacity=".6"/></g>
-  <g transform="translate(380 9.5) rotate(-16.1)"><path d="M-3 0h6v6h-6z" fill="#12351f"/><path d="M0 25C-9 18-7 6 0 6S9 18 0 25z" fill="#5ab8ff" stroke="#fff" stroke-opacity=".6"/></g>
+  <g transform="translate(20 9.5) rotate(16.1)">
+    <g opacity=".6" fill="#ff4538" stroke="#ff4538">
+      <use href="#cristal" stroke-width="9" filter="url(#lejos)"/>
+      <use href="#cristal" stroke-width="3" filter="url(#cerca)"/>
+    </g>
+    <use href="#cristal" fill="#ff4538"/>
+    <use href="#cristal" fill="#fff" opacity=".15"></use>
+    <use href="#brillo"/>
+    <use href="#casquillo"/>
+  </g>
+  <g transform="translate(50 16.5) rotate(10.2)">
+    <g opacity=".6" fill="#ffc91f" stroke="#ffc91f">
+      <use href="#cristal" stroke-width="9" filter="url(#lejos)"/>
+      <use href="#cristal" stroke-width="3" filter="url(#cerca)"/>
+    </g>
+    <use href="#cristal" fill="#ffc91f"/>
+    <use href="#cristal" fill="#fff" opacity=".15"></use>
+    <use href="#brillo"/>
+    <use href="#casquillo"/>
+  </g>
+  <g transform="translate(80 20.3) rotate(4.1)">
+    <g opacity=".6" fill="#2fd06a" stroke="#2fd06a">
+      <use href="#cristal" stroke-width="9" filter="url(#lejos)"/>
+      <use href="#cristal" stroke-width="3" filter="url(#cerca)"/>
+    </g>
+    <use href="#cristal" fill="#2fd06a"/>
+    <use href="#cristal" fill="#fff" opacity=".15"></use>
+    <use href="#brillo"/>
+    <use href="#casquillo"/>
+  </g>
+  <g transform="translate(110 20.8) rotate(-2.1)">
+    <g opacity=".6" fill="#3fa9ff" stroke="#3fa9ff">
+      <use href="#cristal" stroke-width="9" filter="url(#lejos)"/>
+      <use href="#cristal" stroke-width="3" filter="url(#cerca)"/>
+    </g>
+    <use href="#cristal" fill="#3fa9ff"/>
+    <use href="#cristal" fill="#fff" opacity=".15"></use>
+    <use href="#brillo"/>
+    <use href="#casquillo"/>
+  </g>
+  <g transform="translate(140 18.1) rotate(-8.2)">
+    <g opacity=".6" fill="#ff4538" stroke="#ff4538">
+      <use href="#cristal" stroke-width="9" filter="url(#lejos)"/>
+      <use href="#cristal" stroke-width="3" filter="url(#cerca)"/>
+    </g>
+    <use href="#cristal" fill="#ff4538"/>
+    <use href="#cristal" fill="#fff" opacity=".15"></use>
+    <use href="#brillo"/>
+    <use href="#casquillo"/>
+  </g>
+  <g transform="translate(170 12.2) rotate(-14.1)">
+    <g opacity=".6" fill="#ffc91f" stroke="#ffc91f">
+      <use href="#cristal" stroke-width="9" filter="url(#lejos)"/>
+      <use href="#cristal" stroke-width="3" filter="url(#cerca)"/>
+    </g>
+    <use href="#cristal" fill="#ffc91f"/>
+    <use href="#cristal" fill="#fff" opacity=".15"></use>
+    <use href="#brillo"/>
+    <use href="#casquillo"/>
+  </g>
+  <g transform="translate(230 12.2) rotate(14.1)">
+    <g opacity=".6" fill="#2fd06a" stroke="#2fd06a">
+      <use href="#cristal" stroke-width="9" filter="url(#lejos)"/>
+      <use href="#cristal" stroke-width="3" filter="url(#cerca)"/>
+    </g>
+    <use href="#cristal" fill="#2fd06a"/>
+    <use href="#cristal" fill="#fff" opacity=".15"></use>
+    <use href="#brillo"/>
+    <use href="#casquillo"/>
+  </g>
+  <g transform="translate(260 18.1) rotate(8.2)">
+    <g opacity=".6" fill="#3fa9ff" stroke="#3fa9ff">
+      <use href="#cristal" stroke-width="9" filter="url(#lejos)"/>
+      <use href="#cristal" stroke-width="3" filter="url(#cerca)"/>
+    </g>
+    <use href="#cristal" fill="#3fa9ff"/>
+    <use href="#cristal" fill="#fff" opacity=".15"></use>
+    <use href="#brillo"/>
+    <use href="#casquillo"/>
+  </g>
+  <g transform="translate(290 20.8) rotate(2.1)">
+    <g opacity=".6" fill="#ff4538" stroke="#ff4538">
+      <use href="#cristal" stroke-width="9" filter="url(#lejos)"/>
+      <use href="#cristal" stroke-width="3" filter="url(#cerca)"/>
+    </g>
+    <use href="#cristal" fill="#ff4538"/>
+    <use href="#cristal" fill="#fff" opacity=".15"></use>
+    <use href="#brillo"/>
+    <use href="#casquillo"/>
+  </g>
+  <g transform="translate(320 20.3) rotate(-4.1)">
+    <g opacity=".6" fill="#ffc91f" stroke="#ffc91f">
+      <use href="#cristal" stroke-width="9" filter="url(#lejos)"/>
+      <use href="#cristal" stroke-width="3" filter="url(#cerca)"/>
+    </g>
+    <use href="#cristal" fill="#ffc91f"/>
+    <use href="#cristal" fill="#fff" opacity=".15"></use>
+    <use href="#brillo"/>
+    <use href="#casquillo"/>
+  </g>
+  <g transform="translate(350 16.5) rotate(-10.2)">
+    <g opacity=".6" fill="#2fd06a" stroke="#2fd06a">
+      <use href="#cristal" stroke-width="9" filter="url(#lejos)"/>
+      <use href="#cristal" stroke-width="3" filter="url(#cerca)"/>
+    </g>
+    <use href="#cristal" fill="#2fd06a"/>
+    <use href="#cristal" fill="#fff" opacity=".15"></use>
+    <use href="#brillo"/>
+    <use href="#casquillo"/>
+  </g>
+  <g transform="translate(380 9.5) rotate(-16.1)">
+    <g opacity=".6" fill="#3fa9ff" stroke="#3fa9ff">
+      <use href="#cristal" stroke-width="9" filter="url(#lejos)"/>
+      <use href="#cristal" stroke-width="3" filter="url(#cerca)"/>
+    </g>
+    <use href="#cristal" fill="#3fa9ff"/>
+    <use href="#cristal" fill="#fff" opacity=".15"></use>
+    <use href="#brillo"/>
+    <use href="#casquillo"/>
+  </g>
 </svg>

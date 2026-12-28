@@ -1,6 +1,7 @@
 // Temas disponibles. Decoran el borde superior de la tarjeta y el fondo de la
 // página, y ponen el título. Los colores los pone la plataforma.
-// Cada identificador tiene dos dibujos en img/temas (adorno y fondo) y viaja
+// Cada identificador tiene tres dibujos en img/temas (adorno, el mismo adorno
+// animado y fondo) y viaja
 // en los enlaces: si se cambia o se borra, los regalos ya enviados saldrán
 // con el tema "Regalo".
 
@@ -19,5 +20,11 @@ export function listarTemas() {
 
 export function buscarTema(texto) {
   const id = Object.hasOwn(TEMAS, texto) ? texto : TEMA_INICIAL;
-  return { id, ...TEMAS[id], adorno: `img/temas/${id}-adorno.svg`, fondo: `img/temas/${id}-fondo.svg` };
+  return {
+    id,
+    ...TEMAS[id],
+    adorno: `img/temas/${id}-adorno.svg`,
+    adornoAnimado: `img/temas/${id}-adorno-animado.svg`,
+    fondo: `img/temas/${id}-fondo.svg`,
+  };
 }
