@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienes un regalo</title>
+  <meta name="description" content="Ábrelo para descubrir qué es.">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#c8321f">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Tienes un regalo">
+  <meta property="og:description" content="Ábrelo para descubrir qué es.">
+
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/principal.js"></script>
+</head>
+<body>
+  <noscript><p class="aviso-pagina">Esta página necesita JavaScript para funcionar.</p></noscript>
+
+  <!-- Vista 1: crear el regalo -->
+  <main id="vista-formulario" class="vista" hidden>
+    <h1>Crea un regalo</h1>
+    <p class="entradilla">Rellena los datos y envía el enlace a quien lo vaya a recibir.</p>
+
+    <form id="formulario" novalidate autocomplete="off">
+      <fieldset class="selector">
+        <legend>¿Cómo se entrega?</legend>
+        <label><input type="radio" name="tipo" value="codigo" checked> <span>Tengo el código</span></label>
+        <label><input type="radio" name="tipo" value="aparte"> <span>Se entrega aparte</span></label>
+      </fieldset>
+
+      <div id="bloque-codigo">
+        <div class="campo">
+          <label for="campo-codigo">Código</label>
+          <input id="campo-codigo" type="text" maxlength="200" autocapitalize="off" spellcheck="false" required aria-describedby="error-codigo">
+          <p id="error-codigo" class="error"></p>
+        </div>
+        <div class="campo">
+          <label for="campo-canje">Enlace para canjearlo <span class="opcional">(opcional)</span></label>
+          <input id="campo-canje" type="url" maxlength="1500" placeholder="https://" aria-describedby="error-canje">
+          <p id="error-canje" class="error"></p>
+        </div>
+      </div>
+
+      <div id="bloque-entrega" hidden>
+        <div class="campo">
+          <label for="campo-entrega">Cómo le llegará</label>
+          <textarea id="campo-entrega" rows="3" maxlength="500" required aria-describedby="ayuda-entrega error-entrega"></textarea>
+          <p id="ayuda-entrega" class="ayuda">Lo leerá al descubrir el regalo. Por ejemplo: "Te llegará a tu cuenta de Steam".</p>
+          <p id="error-entrega" class="error"></p>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="campo-nombre">Qué regalas <span class="opcional">(opcional)</span></label>
+        <input id="campo-nombre" type="text" maxlength="100" placeholder="Nombre del juego o servicio">
+      </div>
+
+      <div class="campo">
+        <label for="campo-plataforma">Plataforma <span class="opcional">(opcional)</span></label>
+        <input id="campo-plataforma" type="text" maxlength="60" placeholder="Steam, PlayStation, Spotify...">
+      </div>
+
+      <div class="campo">
+        <label for="campo-imagen">Enlace de la imagen <span class="opcional">(opcional)</span></label>
+        <input id="campo-imagen" type="url" maxlength="1500" placeholder="https://" aria-describedby="error-imagen estado-imagen">
+        <p id="error-imagen" class="error"></p>
+        <p id="estado-imagen" class="ayuda" role="status"></p>
+        <img id="previa-imagen" class="previa" alt="Vista previa de la imagen" referrerpolicy="no-referrer" hidden>
+      </div>
+
+      <div class="campo">
+        <label for="campo-para">Para <span class="opcional">(opcional)</span></label>
+        <input id="campo-para" type="text" maxlength="60">
+      </div>
+
+      <div class="campo">
+        <label for="campo-de">De parte de <span class="opcional">(opcional)</span></label>
+        <input id="campo-de" type="text" maxlength="60">
+      </div>
+
+      <div class="campo">
+        <label for="campo-mensaje">Mensaje <span class="opcional">(opcional)</span></label>
+        <textarea id="campo-mensaje" rows="4" maxlength="600"></textarea>
+      </div>
+
+      <button type="submit" class="boton">Generar enlace</button>
+    </form>
+
+    <section id="resultado" class="resultado" aria-labelledby="titulo-resultado" tabindex="-1" hidden>
+      <h2 id="titulo-resultado">Tu enlace está listo</h2>
+      <label for="enlace-generado">Enlace del regalo</label>
+      <input id="enlace-generado" type="text" readonly>
+      <div class="acciones">
+        <button id="copiar-enlace" type="button" class="boton">Copiar enlace</button>
+        <a id="previsualizar" class="boton boton-secundario" target="_blank" rel="noopener noreferrer">Previsualizar</a>
+      </div>
+      <p id="estado-enlace" class="ayuda" role="status"></p>
+      <p class="ayuda">Quien tenga el enlace puede ver el regalo. Envíalo solo a su destinatario.</p>
+    </section>
+
+    <footer id="pie" class="pie"></footer>
+  </main>
+
+  <!-- Vista 2: tarjeta regalo -->
+  <main id="vista-tarjeta" class="vista" hidden>
+    <article class="tarjeta">
+      <div class="portada">
+        <img id="tarjeta-imagen" referrerpolicy="no-referrer" hidden>
+        <div id="portada-generica" class="portada-generica" aria-hidden="true">
+          <span class="lazo"></span>
+        </div>
+      </div>
+
+      <div class="contenido">
+        <h1 id="tarjeta-titulo">Tienes un regalo</h1>
+        <p id="tarjeta-nombre" class="nombre-regalo" hidden></p>
+        <p id="tarjeta-plataforma" class="plataforma" hidden></p>
+        <p id="tarjeta-mensaje" class="mensaje" hidden></p>
+        <p id="tarjeta-de" class="firma" hidden></p>
+
+        <div class="zona-revelado">
+          <button id="descubrir" type="button" class="boton">Descubrir código</button>
+
+          <div id="revelado" class="revelado" tabindex="-1" hidden>
+            <div id="revelado-codigo" hidden>
+              <p class="etiqueta">Tu código</p>
+              <p id="tarjeta-codigo" class="codigo"></p>
+              <div class="acciones">
+                <button id="copiar-codigo" type="button" class="boton">Copiar código</button>
+                <a id="canjear" class="boton boton-secundario" target="_blank" rel="noopener noreferrer" hidden>Canjear</a>
+              </div>
+              <p id="destino-canje" class="ayuda" hidden></p>
+              <p id="estado-codigo" class="ayuda" role="status"></p>
+            </div>
+
+            <div id="revelado-entrega" hidden>
+              <p class="etiqueta">Cómo te llegará</p>
+              <p id="tarjeta-entrega" class="entrega"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Enlace incompleto o dañado -->
+  <main id="vista-error" class="vista" hidden>
+    <div class="aviso-pagina">
+      <h1>No se puede abrir el regalo</h1>
+      <p id="mensaje-error"></p>
+    </div>
+  </main>
+</body>
+</html>

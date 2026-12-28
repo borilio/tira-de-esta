@@ -1,0 +1,32 @@
+import { leerRegalo } from './enlace.js';
+import { iniciarFormulario } from './formulario.js';
+import { mostrarTarjeta } from './tarjeta.js';
+
+const ERRORES = {
+  danado: 'El enlace está incompleto o dañado. Pide a quien te lo envió que lo copie entero y te lo mande otra vez.',
+  desconocido: 'Este enlace tiene un formato que no reconocemos. Recarga la página y, si sigue igual, pide que te lo envíen otra vez.',
+};
+
+function mostrarVista(nombre) {
+  document.body.dataset.vista = nombre;
+  document.getElementById(`vista-${nombre}`).hidden = false;
+}
+
+const { estado, regalo } = leerRegalo(location.hash);
+
+if (estado === 'vacio') {
+  document.title = 'Crea un regalo';
+  iniciarFormulario();
+  mostrarVista('formulario');
+} else if (estado === 'correcto') {
+  mostrarTarjeta(regalo);
+  mostrarVista('tarjeta');
+} else {
+  document.title = 'No se puede abrir el regalo';
+  document.getElementById('mensaje-error').textContent = ERRORES[estado];
+  mostrarVista('error');
+}
+
+// Si se pega otro enlace en la misma pestaña, solo cambia el fragmento
+// y el navegador no recarga por su cuenta.
+window.addEventListener('hashchange', () => location.reload());
