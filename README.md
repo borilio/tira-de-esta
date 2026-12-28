@@ -42,7 +42,7 @@ tira-de-esta/
     └── externo/      librería del QR
 ```
 
-Para probarla en tu ordenador, abre la carpeta con cualquier servidor local. Abrir `index.html` directamente no funciona, porque usa módulos de JavaScript.
+Para probarla en tu ordenador hace falta un servidor local, como la extensión Live Server de VS Code. Con doble clic en `index.html` no funciona.
 
 ## Aviso legal
 
