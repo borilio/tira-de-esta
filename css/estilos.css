@@ -527,6 +527,13 @@ textarea {
   font-size: 0.875rem;
 }
 
+/* También el borde del foco en blanco: en azul no se vería sobre el pie */
+.pie a {
+  color: var(--blanco);
+  font-weight: 600;
+  outline-color: var(--blanco);
+}
+
 .pie-contenido {
   display: grid;
   gap: 1.75rem;
