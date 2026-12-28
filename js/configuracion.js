@@ -1,8 +1,8 @@
 // Datos que cambian a menudo.
 // La versión del formato de los enlaces no va aquí: está en enlace.js.
 
-export const VERSION_WEB = '0.4.0';
-export const NOMBRE_VERSION = 'Calcetines de Reyes';
+export const VERSION_WEB = '0.5.0';
+export const NOMBRE_VERSION = 'Delantal con Abdominales';
 export const FECHA_ACTUALIZACION = '2026-12-28'; // Año-mes-día
 
 // A partir de cuántos caracteres se avisa de que el enlace es largo.

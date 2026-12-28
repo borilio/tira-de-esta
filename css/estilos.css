@@ -12,6 +12,7 @@
   --claro: #8b3fd1;
   --color: #5f2596;
   --oscuro: #2a0f47;
+  --luz: #c58bff;
 }
 
 *,
@@ -35,6 +36,7 @@ body {
   overflow-wrap: anywhere;
 }
 
+body[data-vista="caja"],
 body[data-vista="tarjeta"],
 body[data-vista="error"],
 .lienzo {
@@ -630,7 +632,8 @@ textarea {
   box-shadow: 0 16px 40px rgb(0 0 0 / 45%);
 }
 
-.tarjeta :focus-visible {
+.tarjeta :focus-visible,
+.vista-caja :focus-visible {
   outline-color: var(--blanco);
 }
 
@@ -864,11 +867,6 @@ textarea {
   color: var(--oscuro);
 }
 
-.tarjeta .boton-secundario {
-  background: transparent;
-  color: var(--blanco);
-}
-
 /* Capa de rascar. El dedo no desplaza la página mientras está encima. La sombra
    sigue el borde de lo rascado y le da grosor a la plata. */
 .rasca {
@@ -927,13 +925,32 @@ textarea {
   min-height: 6.5rem;
 }
 
-.descubrir {
-  margin-top: 0.75rem;
+/* "No puedo, hazlo por mí", al tirar de la cinta y al rascar. Sin aspecto de botón,
+   para que se pruebe antes a mano. */
+.por-mi {
+  display: block;
+  min-height: 3rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+  border: 0;
+  background: none;
+  color: var(--blanco);
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  opacity: 0.8;
+  cursor: pointer;
 }
 
-/* Mientras la moneda rasca sola */
-.descubrir:disabled {
-  opacity: 0.6;
+.por-mi:hover,
+.por-mi:focus-visible {
+  opacity: 1;
+}
+
+/* Mientras se rasca o se tira solo */
+.por-mi:disabled {
+  opacity: 0.5;
   cursor: default;
 }
 
@@ -950,6 +967,149 @@ textarea {
 .tarjeta .boton:hover {
   filter: none;
   text-decoration: underline;
+}
+
+/* Caja de regalo, antes de la tarjeta. Va por encima y sin fondo, para que la
+   tarjeta salga por detrás de la caja. */
+
+.vista-caja {
+  --tension: 0; /* Lo estirada que está la cinta, de 0 a 1. La pone caja.js */
+  --lado: 0; /* Hacia dónde se tira: -1 es la izquierda y 1 la derecha. También de caja.js */
+  --sentido: 1; /* Hacia dónde sale volando la tapa: -1 o 1 */
+  --sacudida: 0; /* La fuerza de cada sacudida de la caja, de 0 a 1 */
+  --alto-caja: min(22rem, 58vh);
+  --boca: 60%; /* Altura a la que se abre la caja, para el destello */
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 10vh 1rem 1.25rem;
+  overflow: hidden;
+  color: var(--blanco);
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* En el móvil, el título arriba y la caja abajo: en medio queda sitio para tirar
+   de la cinta hacia arriba */
+.vista-caja h1 {
+  margin-bottom: auto;
+}
+
+.abierta {
+  pointer-events: none;
+}
+
+.caja {
+  max-width: 100%;
+  height: var(--alto-caja);
+  /* Con la cinta corta, lo de abajo del dibujo queda vacío */
+  margin-bottom: calc(var(--alto-caja) * -0.16);
+  overflow: visible;
+  touch-action: none;
+}
+
+.pintura {
+  fill: var(--claro);
+}
+
+/* Al estirar la cinta se levantan y se inclinan hacia donde se tira, apoyados en la
+   esquina de ese lado. Por la rendija se escapa luz. */
+.tapa,
+.lazo {
+  transform: translateY(calc(var(--tension) * -10px)) rotate(calc(var(--tension) * var(--lado) * 12deg));
+  transform-origin: calc(160px + var(--lado) * 98px) 130px;
+}
+
+.rendija {
+  opacity: calc(var(--tension) * 3);
+}
+
+.halo {
+  opacity: var(--tension);
+}
+
+.haz {
+  opacity: 0;
+}
+
+.luz-fuerte {
+  stop-color: var(--luz);
+}
+
+.luz-nula {
+  stop-color: var(--luz);
+  stop-opacity: 0;
+}
+
+.anilla {
+  cursor: grab;
+}
+
+.anilla:active {
+  cursor: grabbing;
+}
+
+.recogida .caja,
+.recogida .anilla {
+  cursor: pointer;
+}
+
+.pista {
+  fill: var(--blanco);
+  font: 700 17px system-ui, sans-serif;
+  transition: opacity 0.2s;
+}
+
+.pista-tocar,
+.recogida .pista-tirar {
+  display: none;
+}
+
+.recogida .pista-tocar {
+  display: inline;
+}
+
+.agarrada .pista {
+  opacity: 0;
+}
+
+/* Rayos de luz detrás de la tarjeta, del color de la plataforma */
+.luz {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(circle, var(--luz), transparent 70vmin);
+  pointer-events: none;
+  transition: opacity 1.5s;
+}
+
+.luz::before,
+.luz::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 110vmin);
+  left: calc(50% - 110vmin);
+  width: 220vmin;
+  height: 220vmin;
+  background: repeating-conic-gradient(transparent 0deg, var(--luz) 7deg, transparent 14deg 30deg);
+  -webkit-mask: radial-gradient(closest-side, #000 15%, transparent 95%);
+  mask: radial-gradient(closest-side, #000 15%, transparent 95%);
+}
+
+.luz::after {
+  background: repeating-conic-gradient(transparent 0deg, var(--blanco) 4deg, transparent 8deg 45deg);
+  opacity: 0.4;
+}
+
+/* Cuando la tarjeta ya está en su sitio */
+.suave {
+  opacity: 0.35;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -975,6 +1135,129 @@ textarea {
   @keyframes deriva {
     to {
       background-position: var(--avance-x) var(--avance-y);
+    }
+  }
+
+  /* La caja tiembla cuanto más se estira la cinta. Cada vuelta es una sacudida, y
+     caja.js le pone la fuerza. */
+  .temblor {
+    animation: temblar 0.11s linear infinite;
+  }
+
+  @keyframes temblar {
+    25% {
+      transform: translate(calc(var(--sacudida) * 4px), calc(var(--sacudida) * -2px));
+    }
+
+    75% {
+      transform: translate(calc(var(--sacudida) * -4px), calc(var(--sacudida) * 2px));
+    }
+  }
+
+  .pista {
+    animation: senalar 1.4s ease-in-out infinite;
+  }
+
+  @keyframes senalar {
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  /* Al abrirse: destello, se deshace el lazo, vuela la tapa y, cuando la tarjeta
+     ya ha salido, cae la caja. La tarjeta la mueve caja.js. */
+  .abierta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% var(--boca), var(--blanco), var(--luz) 25%, transparent 70%);
+    animation: destello 0.7s ease-out forwards;
+  }
+
+  @keyframes destello {
+    to {
+      opacity: 0;
+    }
+  }
+
+  .abierta h1,
+  .abierta .pista,
+  .abierta #tirar {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .abierta .halo,
+  .abierta .rendija {
+    opacity: 1;
+  }
+
+  .abierta .haz {
+    opacity: 0.8;
+    transition: opacity 0.3s;
+  }
+
+  .abierta .lazo {
+    transform-origin: 160px 86px;
+    animation: desatar 0.25s ease-in forwards;
+  }
+
+  @keyframes desatar {
+    to {
+      opacity: 0;
+      transform: scale(0.1, 0.4);
+    }
+  }
+
+  .abierta .tapa {
+    transform-origin: 160px 111px;
+    animation: volar 1.3s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+  }
+
+  @keyframes volar {
+    35% {
+      transform: translate(calc(var(--sentido) * 45px), -150px) rotate(calc(var(--sentido) * 25deg));
+      animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6);
+    }
+
+    /* Más que la altura de la pantalla, para que caiga del todo */
+    to {
+      transform: translate(calc(var(--sentido) * 180px), 150vh) rotate(calc(var(--sentido) * 260deg));
+    }
+  }
+
+  .abierta .base {
+    animation: caer 0.55s 0.78s ease-in forwards;
+  }
+
+  @keyframes caer {
+    to {
+      opacity: 0;
+      transform: translateY(160px);
+    }
+  }
+
+  .luz {
+    animation: encender 0.6s ease-out;
+  }
+
+  @keyframes encender {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .luz::before {
+    animation: girar 18s linear infinite;
+  }
+
+  .luz::after {
+    animation: girar 26s linear infinite reverse;
+  }
+
+  @keyframes girar {
+    to {
+      transform: rotate(360deg);
     }
   }
 
@@ -1076,8 +1359,33 @@ textarea {
     padding-top: 3rem;
   }
 
+  .vista-caja {
+    --boca: 42%;
+    justify-content: center;
+    padding: 1rem 1rem 5rem; /* Abajo queda sitio para "No puedo, hazlo por mí" */
+  }
+
+  .vista-caja .por-mi {
+    position: absolute;
+    bottom: 1.25rem;
+  }
+
+  .vista-caja h1,
+  .caja {
+    margin-bottom: 0;
+  }
+
   .acciones {
     grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  }
+}
+
+/* Si la pantalla no es muy alta, la caja va algo más abajo, para que haya sitio de
+   tirar hacia arriba */
+@media (min-width: 40rem) and (max-height: 66rem) {
+  .vista-caja {
+    --boca: 47%;
+    padding-top: calc(18vh - 3.5rem);
   }
 }
 
