@@ -1,6 +1,7 @@
 import { leerRegalo } from './enlace.js';
 import { iniciarFormulario } from './formulario.js';
-import { mostrarTarjeta } from './tarjeta.js';
+import { prepararRevelado } from './revelado.js';
+import { iniciarTarjeta, pintarTarjeta } from './tarjeta.js';
 
 const ERRORES = {
   danado: 'El enlace está incompleto o dañado. Pide a quien te lo envió que lo copie entero y te lo mande otra vez.',
@@ -19,7 +20,9 @@ if (estado === 'vacio') {
   iniciarFormulario();
   mostrarVista('formulario');
 } else if (estado === 'correcto') {
-  mostrarTarjeta(regalo);
+  iniciarTarjeta(document.body);
+  pintarTarjeta(regalo);
+  prepararRevelado(regalo);
   mostrarVista('tarjeta');
 } else {
   document.title = 'No se puede abrir el regalo';

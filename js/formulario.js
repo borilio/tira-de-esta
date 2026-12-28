@@ -1,8 +1,20 @@
 import { FECHA_ACTUALIZACION, NOMBRE_VERSION, VERSION_WEB } from './configuracion.js';
 import { codificarRegalo, limpiarUrl } from './enlace.js';
+import { aplicarColores, listarPlataformas, OTRA } from './plataformas.js';
+import { iniciarTarjeta, pintarTarjeta } from './tarjeta.js';
 
 const ESPERA_IMAGEN = 400;
+
+// Lo que enseña la vista previa mientras falta el campo obligatorio.
+const CODIGO_EJEMPLO = 'ABCD-1234-EFGH';
+const ENTREGA_EJEMPLO = 'Aquí saldrá cómo le llegará.';
+
 const ERROR_URL = 'El enlace no es válido. Tiene que empezar por https://';
+
+// El paso 3 es el enlace ya generado.
+const PASOS = [1, 2, 3];
+let pasoActual = 1;
+let imagenPrevia = '';
 
 const elemento = (id) => document.getElementById(id);
 const valor = (campo) => elemento(`campo-${campo}`).value.trim();
@@ -11,30 +23,45 @@ export function iniciarFormulario() {
   const formulario = elemento('formulario');
   let temporizador;
 
-  formulario.addEventListener('input', (evento) => {
-    // El enlace generado deja de corresponder con lo que hay escrito.
-    elemento('resultado').hidden = true;
+  crearBotonesPlataforma();
+  prepararPrevia();
 
+  formulario.addEventListener('input', (evento) => {
     if (evento.target.name === 'tipo') actualizarTipo();
+    if (evento.target.name === 'plataforma') actualizarPlataforma();
     if (evento.target.getAttribute('aria-invalid')) ponerError(evento.target, '');
     if (evento.target.id === 'campo-imagen') {
       clearTimeout(temporizador);
-      temporizador = setTimeout(actualizarPrevia, ESPERA_IMAGEN);
+      temporizador = setTimeout(actualizarImagen, ESPERA_IMAGEN);
     }
+    pintarPrevia();
   });
 
   formulario.addEventListener('submit', (evento) => {
     evento.preventDefault();
-    generarEnlace();
+    if (pasoActual === 1) terminarPaso1();
+    else generarEnlace();
   });
 
+  elemento('atras').addEventListener('click', () => irAPaso(1));
+  elemento('editar').addEventListener('click', () => irAPaso(1));
   elemento('copiar-enlace').addEventListener('click', copiarEnlace);
 
   elemento('pie').textContent = `Versión ${VERSION_WEB} (${NOMBRE_VERSION}), actualizada el ${FECHA_ACTUALIZACION}`;
 
   // Algunos navegadores conservan lo escrito al recargar.
   actualizarTipo();
-  actualizarPrevia();
+  actualizarPlataforma();
+  actualizarImagen();
+  pintarPrevia();
+}
+
+// Lleva el foco al título para que los lectores de pantalla anuncien el paso.
+function irAPaso(paso) {
+  pasoActual = paso;
+  for (const numero of PASOS) elemento(`paso-${numero}`).hidden = numero !== paso;
+  elemento(`titulo-paso-${paso}`).focus();
+  window.scrollTo(0, 0);
 }
 
 function esConCodigo() {
@@ -43,38 +70,79 @@ function esConCodigo() {
 
 function actualizarTipo() {
   elemento('bloque-codigo').hidden = !esConCodigo();
+  elemento('bloque-canje').hidden = !esConCodigo();
   elemento('bloque-entrega').hidden = esConCodigo();
 }
 
-function actualizarPrevia() {
-  const imagen = elemento('previa-imagen');
+function crearBotonesPlataforma() {
+  for (const plataforma of listarPlataformas()) {
+    const boton = document.createElement('label');
+    boton.className = 'plataforma';
+    aplicarColores(boton, plataforma);
+
+    const opcion = document.createElement('input');
+    opcion.type = 'radio';
+    opcion.name = 'plataforma';
+    opcion.value = plataforma.id;
+    boton.append(opcion);
+
+    if (plataforma.logo) {
+      const logo = document.createElement('img');
+      logo.src = plataforma.logo;
+      logo.alt = '';
+      boton.append(logo);
+    }
+
+    const nombre = document.createElement('span');
+    nombre.textContent = plataforma.nombre;
+    boton.append(nombre);
+
+    elemento('selector-plataforma').append(boton);
+  }
+  elemento('selector-plataforma').querySelector('input').checked = true;
+}
+
+function plataformaElegida() {
+  return elemento('formulario').elements.plataforma.value;
+}
+
+function actualizarPlataforma() {
+  elemento('bloque-otra').hidden = plataformaElegida() !== OTRA;
+}
+
+// La vista previa es la tarjeta real, colocada junto al formulario.
+function prepararPrevia() {
+  const hueco = elemento('hueco-previa');
+  hueco.append(elemento('tarjeta'));
+  iniciarTarjeta(hueco);
+
+  const estado = elemento('estado-imagen');
+  elemento('tarjeta-imagen').addEventListener('load', () => {
+    estado.textContent = 'La imagen se ve bien.';
+  });
+  elemento('tarjeta-imagen').addEventListener('error', () => {
+    estado.textContent = 'La imagen no carga. Prueba con otra o se mostrará un diseño de regalo.';
+  });
+}
+
+function pintarPrevia() {
+  const regalo = { ...leerFormulario(), imagen: imagenPrevia };
+  if (esConCodigo()) regalo.codigo ||= CODIGO_EJEMPLO;
+  else regalo.entrega ||= ENTREGA_EJEMPLO;
+  pintarTarjeta(regalo);
+}
+
+function actualizarImagen() {
   const estado = elemento('estado-imagen');
   const texto = valor('imagen');
   const url = limpiarUrl(texto);
+  if (url && url === imagenPrevia) return;
 
-  imagen.hidden = true;
-  imagen.onload = null;
-  imagen.onerror = null;
-  imagen.removeAttribute('src');
+  if (url) estado.textContent = 'Cargando imagen...';
+  else estado.textContent = texto ? ERROR_URL : 'Si no pones ninguna, se mostrará un diseño de regalo.';
 
-  if (!texto) {
-    estado.textContent = 'Si no pones ninguna, se mostrará un diseño de regalo.';
-    return;
-  }
-  if (!url) {
-    estado.textContent = ERROR_URL;
-    return;
-  }
-
-  estado.textContent = 'Cargando imagen...';
-  imagen.onload = () => {
-    imagen.hidden = false;
-    estado.textContent = 'La imagen se ve bien.';
-  };
-  imagen.onerror = () => {
-    estado.textContent = 'La imagen no carga. Prueba con otra o se mostrará un diseño de regalo.';
-  };
-  imagen.src = url;
+  imagenPrevia = url;
+  pintarPrevia();
 }
 
 function ponerError(campo, mensaje) {
@@ -98,16 +166,24 @@ function validar() {
   return elemento('formulario').querySelector('[aria-invalid]');
 }
 
-function generarEnlace() {
+function terminarPaso1() {
   const campoConError = validar();
-  if (campoConError) {
-    campoConError.focus();
+  if (!campoConError) {
+    irAPaso(2);
     return;
   }
 
+  // Si el error está en "Más opciones", hay que abrirlo para que se vea.
+  const desplegable = campoConError.closest('details');
+  if (desplegable) desplegable.open = true;
+  campoConError.focus();
+}
+
+function leerFormulario() {
   const regalo = {
     nombre: valor('nombre'),
-    plataforma: valor('plataforma'),
+    // Identificador de la lista, o el nombre escrito a mano.
+    plataforma: plataformaElegida() === OTRA ? valor('otra') : plataformaElegida(),
     imagen: limpiarUrl(valor('imagen')),
     para: valor('para'),
     de: valor('de'),
@@ -119,15 +195,17 @@ function generarEnlace() {
   } else {
     regalo.entrega = valor('entrega');
   }
+  return regalo;
+}
 
+function generarEnlace() {
   const enlace = new URL(location.pathname, location.origin);
-  enlace.hash = codificarRegalo(regalo);
+  enlace.hash = codificarRegalo(leerFormulario());
 
   elemento('enlace-generado').value = enlace.href;
   elemento('previsualizar').href = enlace.href;
   elemento('estado-enlace').textContent = '';
-  elemento('resultado').hidden = false;
-  elemento('resultado').focus();
+  irAPaso(3);
 }
 
 async function copiarEnlace() {

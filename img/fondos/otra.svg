@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320">
+  <!-- Confeti -->
+  <g fill="#ffc93c" fill-opacity=".850">
+    <path d="M330 40h20v9h-20z" transform="rotate(30 340 44)"/>
+    <path d="M210 90h20v9h-20z" transform="rotate(-40 220 94)"/>
+    <path d="M60 150h20v9H60z" transform="rotate(65 70 154)"/>
+    <path d="M300 220h20v9h-20z" transform="rotate(-15 310 224)"/>
+    <circle cx="150" cy="60" r="5"/>
+    <circle cx="372" cy="150" r="6"/>
+  </g>
+  <g fill="#ff8fb1" fill-opacity=".850">
+    <path d="M260 30h20v9h-20z" transform="rotate(-25 270 34)"/>
+    <path d="M360 90h20v9h-20z" transform="rotate(70 370 94)"/>
+    <path d="M130 120h20v9h-20z" transform="rotate(20 140 124)"/>
+    <path d="M30 230h20v9H30z" transform="rotate(-50 40 234)"/>
+    <circle cx="290" cy="110" r="6"/>
+    <circle cx="190" cy="200" r="5"/>
+  </g>
+  <g fill="#7fe3e0" fill-opacity=".850">
+    <path d="M300 70h20v9h-20z" transform="rotate(55 310 74)"/>
+    <path d="M230 160h20v9h-20z" transform="rotate(10 240 164)"/>
+    <path d="M100 210h20v9h-20z" transform="rotate(-30 110 214)"/>
+    <path d="M350 260h20v9h-20z" transform="rotate(40 360 264)"/>
+    <circle cx="235" cy="55" r="5"/>
+    <circle cx="30" cy="110" r="6"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-opacity=".600">
+    <path d="M330 130q10-14 20 0t20 0"/>
+    <path d="M170 140q8-12 16 0t16 0"/>
+    <path d="M240 240q10-14 20 0t20 0"/>
+    <path d="M60 60q8-12 16 0t16 0"/>
+  </g>
+</svg>

@@ -1,6 +1,29 @@
-import { prepararRevelado } from './revelado.js';
+import { aplicarColores, buscarPlataforma, OTRA } from './plataformas.js';
 
 const elemento = (id) => document.getElementById(id);
+
+// Elemento que hace de fondo y lleva los colores de la plataforma:
+// la página entera en el regalo, o el recuadro de la vista previa.
+let lienzo;
+let urlImagen = '';
+
+// Se llama una sola vez. Después, pintarTarjeta se puede repetir.
+export function iniciarTarjeta(elementoLienzo) {
+  lienzo = elementoLienzo;
+  elemento('tarjeta-imagen').addEventListener('load', () => mostrarImagen(true));
+  elemento('copiar-codigo').addEventListener('click', copiarCodigo);
+}
+
+export function pintarTarjeta(regalo) {
+  ponerTexto('tarjeta-titulo', regalo.para ? `${regalo.para}, tienes un regalo` : 'Tienes un regalo');
+  ponerTexto('tarjeta-nombre', regalo.nombre);
+  ponerTexto('tarjeta-mensaje', regalo.mensaje);
+  ponerTexto('tarjeta-de', regalo.de ? `De parte de ${regalo.de}` : '');
+
+  aplicarPlataforma(regalo.plataforma);
+  ponerImagen(regalo.imagen, regalo.nombre);
+  ponerContenido(regalo);
+}
 
 // Los datos vienen de la URL: se escriben siempre con textContent.
 function ponerTexto(id, texto) {
@@ -8,54 +31,63 @@ function ponerTexto(id, texto) {
   elemento(id).hidden = !texto;
 }
 
-export function mostrarTarjeta(regalo) {
-  ponerTexto('tarjeta-titulo', regalo.para ? `${regalo.para}, tienes un regalo` : 'Tienes un regalo');
-  ponerTexto('tarjeta-nombre', regalo.nombre);
-  ponerTexto('tarjeta-plataforma', regalo.plataforma);
-  ponerTexto('tarjeta-mensaje', regalo.mensaje);
-  ponerTexto('tarjeta-de', regalo.de ? `De parte de ${regalo.de}` : '');
+// Si no está en la lista, se muestra el nombre tal cual con el diseño genérico.
+function aplicarPlataforma(texto) {
+  const plataforma = buscarPlataforma(texto);
+  const esOtra = plataforma.id === OTRA;
 
-  if (regalo.imagen) cargarImagen(regalo.imagen, regalo.nombre);
+  aplicarColores(lienzo, plataforma);
+  elemento('tarjeta-plataforma').textContent = esOtra ? texto || 'Tarjeta regalo' : plataforma.nombre;
+  elemento('tarjeta-fondo').src = plataforma.fondo;
+  elemento('tarjeta-logo').hidden = esOtra;
+  if (!esOtra) elemento('tarjeta-logo').src = plataforma.logo;
 
-  if (regalo.codigo) prepararCodigo(regalo);
-  else prepararEntrega(regalo);
-
-  prepararRevelado(elemento('descubrir'), elemento('revelado'));
-}
-
-// El diseño genérico se queda puesto hasta que la imagen carga.
-function cargarImagen(url, nombre) {
-  const imagen = elemento('tarjeta-imagen');
-  imagen.alt = nombre || 'Imagen del regalo';
-  imagen.addEventListener('load', () => {
-    imagen.hidden = false;
-    elemento('portada-generica').hidden = true;
-  });
-  imagen.src = url;
-}
-
-function prepararCodigo({ codigo, canje }) {
-  elemento('revelado-codigo').hidden = false;
-  elemento('tarjeta-codigo').textContent = codigo;
-  elemento('copiar-codigo').addEventListener('click', () => copiarCodigo(codigo));
-
-  if (canje) {
-    elemento('canjear').href = canje;
-    elemento('canjear').hidden = false;
-    ponerTexto('destino-canje', `Canjear abre ${new URL(canje).hostname}`);
+  // Color de la barra del navegador en el móvil.
+  if (lienzo === document.body) {
+    document.querySelector('meta[name="theme-color"]').content = plataforma.oscuro;
   }
 }
 
-function prepararEntrega({ entrega }) {
-  elemento('descubrir').textContent = 'Descubrir regalo';
-  elemento('revelado-entrega').hidden = false;
-  elemento('tarjeta-entrega').textContent = entrega;
+function mostrarImagen(visible) {
+  elemento('tarjeta-imagen').hidden = !visible;
+  elemento('tarjeta-ambiente').hidden = !visible;
+  elemento('hueco-dibujo').hidden = visible;
 }
 
-async function copiarCodigo(codigo) {
+// Hasta que la imagen carga, su sitio lo ocupa el dibujo de la plataforma.
+function ponerImagen(url, nombre) {
+  const imagen = elemento('tarjeta-imagen');
+  imagen.alt = nombre || 'Imagen del regalo';
+  if (url === urlImagen) return;
+
+  urlImagen = url;
+  mostrarImagen(false);
+
+  // La misma imagen, desenfocada, tiñe la parte alta de la tarjeta.
+  for (const img of [imagen, elemento('tarjeta-ambiente')]) {
+    if (url) img.src = url;
+    else img.removeAttribute('src');
+  }
+}
+
+function ponerContenido({ codigo, canje, entrega }) {
+  const conCodigo = Boolean(codigo);
+  elemento('revelado-codigo').hidden = !conCodigo;
+  elemento('revelado-entrega').hidden = conCodigo;
+  elemento('tarjeta-codigo').textContent = codigo ?? '';
+  elemento('tarjeta-entrega').textContent = entrega ?? '';
+  elemento('estado-codigo').textContent = '';
+
+  elemento('canjear').hidden = !canje;
+  if (canje) elemento('canjear').href = canje;
+  else elemento('canjear').removeAttribute('href');
+  ponerTexto('destino-canje', canje ? `Canjear abre ${new URL(canje).hostname}` : '');
+}
+
+async function copiarCodigo() {
   const estado = elemento('estado-codigo');
   try {
-    await navigator.clipboard.writeText(codigo);
+    await navigator.clipboard.writeText(elemento('tarjeta-codigo').textContent);
     estado.textContent = 'Código copiado.';
   } catch {
     estado.textContent = 'No se ha podido copiar. Mantén pulsado el código para copiarlo a mano.';

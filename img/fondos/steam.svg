@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none" stroke="#fff">
+  <!-- Engranajes: el trazo discontinuo hace los dientes -->
+  <g stroke-opacity=".160">
+    <circle cx="315" cy="95" r="82" stroke-width="22" stroke-dasharray="21.470"/>
+    <circle cx="315" cy="95" r="64" stroke-width="18"/>
+    <circle cx="315" cy="95" r="22" stroke-width="10"/>
+    <circle cx="178" cy="178" r="50" stroke-width="18" stroke-dasharray="15.710"/>
+    <circle cx="178" cy="178" r="37" stroke-width="12"/>
+  </g>
+  <g stroke-opacity=".100" stroke-width="2">
+    <circle cx="315" cy="95" r="118"/>
+    <circle cx="315" cy="95" r="150"/>
+    <circle cx="315" cy="95" r="186"/>
+    <circle cx="40" cy="270" r="70"/>
+    <circle cx="40" cy="270" r="96"/>
+  </g>
+</svg>

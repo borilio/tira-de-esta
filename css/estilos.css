@@ -1,13 +1,16 @@
 :root {
-  --rojo: #c8321f;
-  --rojo-oscuro: #b52a19;
-  --amarillo: #ffc93c;
+  --rojo: #b52a19;
   --tinta: #1d2a4d;
   --tinta-suave: #55607d;
   --fondo: #eef1f6;
   --blanco: #fff;
   --borde: #8791a8;
   --radio: 12px;
+
+  /* Colores genéricos. plataformas.js los cambia en cada tarjeta. */
+  --claro: #8b3fd1;
+  --color: #5f2596;
+  --oscuro: #2a0f47;
 }
 
 *,
@@ -31,10 +34,10 @@ body {
   overflow-wrap: anywhere;
 }
 
-/* Papel de regalo */
 body[data-vista="tarjeta"],
-body[data-vista="error"] {
-  background: repeating-linear-gradient(135deg, var(--rojo) 0 28px, var(--rojo-oscuro) 28px 56px);
+body[data-vista="error"],
+.lienzo {
+  background: var(--oscuro);
 }
 
 h1,
@@ -72,8 +75,18 @@ h2 {
 
 /* Formulario */
 
+.numero-paso {
+  margin-top: 1rem;
+  color: var(--tinta-suave);
+  font-size: 0.875rem;
+}
+
+#formulario h2 {
+  margin-bottom: 1rem;
+}
+
 .entradilla {
-  margin: 0.5rem 0 1.5rem;
+  margin: -0.75rem 0 1rem;
   color: var(--tinta-suave);
 }
 
@@ -93,6 +106,7 @@ legend {
 
 input[type="text"],
 input[type="url"],
+select,
 textarea {
   display: block;
   width: 100%;
@@ -114,7 +128,7 @@ textarea {
 }
 
 .error {
-  color: var(--rojo-oscuro);
+  color: var(--rojo);
   font-weight: 600;
 }
 
@@ -165,16 +179,101 @@ textarea {
   accent-color: var(--tinta);
 }
 
-.previa {
-  display: block;
-  max-width: 100%;
-  max-height: 14rem;
-  margin-top: 0.75rem;
+.plataformas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+}
+
+.plataformas legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+}
+
+.plataforma {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.5rem;
+  padding: 0 0.75rem;
   border-radius: var(--radio);
+  background: linear-gradient(135deg, var(--claro), var(--color));
+  color: var(--blanco);
+  overflow-wrap: normal;
+}
+
+.plataforma:last-child {
+  grid-column: 1 / -1;
+}
+
+.plataforma img {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+/* Cubre todo el botón, pero no se ve */
+.plataforma input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.plataforma:has(:checked) {
+  box-shadow: 0 0 0 2px var(--fondo), 0 0 0 5px var(--tinta);
+}
+
+.plataforma:has(:focus-visible) {
+  outline: 3px solid var(--tinta);
+  outline-offset: 7px;
+}
+
+.plataforma input:checked ~ span::after {
+  content: "✓";
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--tinta);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  text-align: center;
+}
+
+.mas-opciones {
+  margin-bottom: 1.25rem;
+}
+
+.mas-opciones summary {
+  padding: 0.75rem 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.navegacion {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.navegacion .boton-secundario {
+  width: auto;
+}
+
+.navegacion .boton:not(.boton-secundario) {
+  flex: 1;
 }
 
 .resultado {
-  margin-top: 2rem;
+  margin-top: 1.5rem;
   padding: 1.25rem 1rem;
   border-radius: var(--radio);
   background: var(--blanco);
@@ -182,6 +281,27 @@ textarea {
 
 .resultado h2 {
   margin-bottom: 0.75rem;
+}
+
+/* Dos zonas: formulario en claro y vista previa con el fondo del regalo */
+.editor {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2.5rem;
+}
+
+.vista-previa {
+  padding: 1.5rem 1rem 3rem;
+}
+
+.vista-previa > * {
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+.vista-previa h2 {
+  margin-bottom: 1rem;
+  color: var(--blanco);
 }
 
 .pie {
@@ -212,7 +332,7 @@ textarea {
 }
 
 .boton:hover {
-  background: #2c3d6b;
+  filter: brightness(1.2);
 }
 
 .boton-secundario {
@@ -222,6 +342,7 @@ textarea {
 
 .boton-secundario:hover {
   background: var(--fondo);
+  filter: none;
 }
 
 .acciones {
@@ -232,95 +353,141 @@ textarea {
 
 /* Tarjeta regalo */
 
-.tarjeta,
-.aviso-pagina {
+.tarjeta {
   overflow: hidden;
   border-radius: 20px;
-  background: var(--blanco);
-  box-shadow: 0 12px 32px rgb(60 10 0 / 35%);
+  color: var(--blanco);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 45%);
 }
 
-.portada {
-  background: var(--tinta);
+.tarjeta :focus-visible {
+  outline-color: var(--blanco);
 }
 
-.portada img {
-  display: block;
-  width: 100%;
-  max-height: 55vh;
-  object-fit: contain;
-}
-
-/* Paquete con cinta, para cuando no hay imagen */
-.portada-generica {
+/* Las dos piezas llevan media muesca en cada lado: juntas forman el corte */
+.cara,
+.cupon {
+  --muesca: 0.75rem;
   position: relative;
+  padding: 1.25rem;
+}
+
+.cara {
   isolation: isolate;
-  height: 13rem;
-  background:
-    linear-gradient(var(--rojo), var(--rojo)) center / 2.25rem 100% no-repeat,
-    linear-gradient(var(--rojo), var(--rojo)) center / 100% 2.25rem no-repeat,
-    var(--amarillo);
+  padding-bottom: 1.75rem;
+  background: linear-gradient(var(--claro), var(--color));
+  -webkit-mask:
+    radial-gradient(circle var(--muesca) at 0 100%, transparent 96%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--muesca) at 100% 100%, transparent 96%, #000) 100% 0 / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--muesca) at 0 100%, transparent 96%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--muesca) at 100% 100%, transparent 96%, #000) 100% 0 / 51% 100% no-repeat;
 }
 
-.lazo {
-  position: absolute;
-  top: calc(50% - 1.375rem);
-  left: calc(50% - 1.375rem);
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 10px;
-  background: var(--rojo-oscuro);
+.cupon {
+  padding-top: 1.75rem;
+  background: var(--color);
+  -webkit-mask:
+    radial-gradient(circle var(--muesca) at 0 0, transparent 96%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--muesca) at 100% 0, transparent 96%, #000) 100% 0 / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--muesca) at 0 0, transparent 96%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--muesca) at 100% 0, transparent 96%, #000) 100% 0 / 51% 100% no-repeat;
 }
 
-.lazo::before,
-.lazo::after {
+.cupon::before {
   content: "";
   position: absolute;
-  top: 50%;
+  top: 0;
+  right: 1.25rem;
+  left: 1.25rem;
+  border-top: 2px dashed rgb(255 255 255 / 55%);
+}
+
+/* Imagen desenfocada, dibujo y brillo. Se funden hacia abajo */
+.decorado {
+  position: absolute;
+  inset: 0 0 auto;
   z-index: -1;
-  width: 5rem;
-  height: 3.75rem;
-  border: 1rem solid var(--rojo);
+  height: 20rem;
+  max-height: 100%;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(#000 60%, transparent);
+  mask: linear-gradient(#000 60%, transparent);
 }
 
-.lazo::before {
-  right: 60%;
-  border-radius: 60% 20% 20% 60%;
-  transform: translateY(-50%) rotate(12deg);
+.decorado::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 12%) 38% 50%, transparent 50% 54%, rgb(255 255 255 / 7%) 54% 58%, transparent 58%);
 }
 
-.lazo::after {
-  left: 60%;
-  border-radius: 20% 60% 60% 20%;
-  transform: translateY(-50%) rotate(-12deg);
+.dibujo,
+.ambiente {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.contenido {
-  padding: 1.5rem 1.25rem;
+/* Oscurecida para que el nombre se lea sobre cualquier imagen */
+.ambiente {
+  opacity: 0.75;
+  filter: blur(24px) brightness(0.55) saturate(1.4);
+  transform: scale(1.2);
+}
+
+/* La altura mínima es la del logo, para que mida igual cuando no hay */
+.marca {
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.marca img {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.caratula {
+  display: block;
+  max-width: 100%;
+  max-height: 20rem;
+  margin: 1.25rem auto 0;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 50%);
+}
+
+.hueco-dibujo {
+  height: 9rem;
 }
 
 .nombre-regalo {
-  margin-top: 0.75rem;
-  font-size: 1.25rem;
-  font-weight: 600;
+  margin-top: 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.plataforma {
-  color: var(--tinta-suave);
+.tarjeta h1 {
+  margin-top: 0.75rem;
+  font-size: 1.25rem;
 }
 
 .mensaje {
-  margin-top: 1rem;
+  margin-top: 0.75rem;
   white-space: pre-wrap;
 }
 
 .firma {
-  margin-top: 1rem;
+  margin-top: 0.75rem;
   font-weight: 600;
-}
-
-.zona-revelado {
-  margin-top: 1.5rem;
 }
 
 .etiqueta {
@@ -330,10 +497,10 @@ textarea {
 .codigo {
   margin-top: 0.5rem;
   padding: 1rem;
-  border: 2px dashed var(--tinta);
   border-radius: var(--radio);
-  background: #fff6da;
-  font: 600 1.25rem/1.4 ui-monospace, Consolas, monospace;
+  background: var(--blanco);
+  color: var(--oscuro);
+  font: 700 1.25rem/1.4 ui-monospace, Consolas, monospace;
   text-align: center;
   user-select: all;
   -webkit-user-select: all;
@@ -341,10 +508,27 @@ textarea {
 
 .entrega {
   margin-top: 0.5rem;
-  padding: 1rem;
-  border-radius: var(--radio);
-  background: #fff6da;
   white-space: pre-wrap;
+}
+
+.tarjeta .ayuda {
+  color: var(--blanco);
+}
+
+.tarjeta .boton {
+  border-color: var(--blanco);
+  background: var(--blanco);
+  color: var(--oscuro);
+}
+
+.tarjeta .boton-secundario {
+  background: transparent;
+  color: var(--blanco);
+}
+
+.tarjeta .boton:hover {
+  filter: none;
+  text-decoration: underline;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -366,6 +550,8 @@ textarea {
   max-width: 28rem;
   margin: 1.5rem auto;
   padding: 1.5rem 1.25rem;
+  border-radius: 20px;
+  background: var(--blanco);
 }
 
 .aviso-pagina p {
@@ -379,5 +565,27 @@ textarea {
 
   .acciones {
     grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  }
+}
+
+/* Las dos zonas, una al lado de la otra */
+@media (min-width: 56rem) {
+  #vista-formulario {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .editor {
+    width: 100%;
+    padding: 3rem 2rem;
+  }
+
+  .vista-previa {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 3rem 2rem;
+    overflow-y: auto;
   }
 }

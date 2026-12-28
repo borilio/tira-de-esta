@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="#fff">
+  <!-- Cruceta -->
+  <path fill-opacity=".160" d="M110 100a10 10 0 0 1 10-10h24a10 10 0 0 1 10 10v34h34a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10h-34v34a10 10 0 0 1-10 10h-24a10 10 0 0 1-10-10v-34H76a10 10 0 0 1-10-10v-24a10 10 0 0 1 10-10h34z"/>
+  <!-- Botones -->
+  <g fill-opacity=".200">
+    <circle cx="310" cy="58" r="25"/>
+    <circle cx="310" cy="162" r="25"/>
+    <circle cx="258" cy="110" r="25"/>
+    <circle cx="362" cy="110" r="25"/>
+  </g>
+  <!-- Píxeles -->
+  <g fill-opacity=".120">
+    <path d="M208 30h16v16h-16zM224 46h16v16h-16zM20 60h16v16H20zM36 44h16v16H36zM230 230h16v16h-16zM246 246h16v16h-16zM246 214h16v16h-16zM350 250h16v16h-16zM366 234h16v16h-16zM30 260h16v16H30zM46 276h16v16H46z"/>
+  </g>
+</svg>
