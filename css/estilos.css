@@ -968,6 +968,21 @@ textarea {
 
 /* Tarjeta regalo */
 
+/* Al abrir un regalo, la tarjeta va en el centro de la pantalla, donde está la luz, y la
+   frase, debajo. Si no cabe todo, sube lo justo, y si es más alta que la pantalla, empieza
+   arriba. Con svh no se mueve al esconderse la barra del navegador en el móvil. */
+#vista-tarjeta {
+  display: grid;
+  grid-template: minmax(1.5rem, 1fr) max-content 1fr / 100%;
+  height: 100vh;
+  height: 100svh;
+  padding-block: 0;
+}
+
+#vista-tarjeta .tarjeta {
+  grid-row: 2;
+}
+
 .tarjeta {
   overflow: hidden;
   border-radius: 20px;
@@ -1327,7 +1342,9 @@ textarea {
 
 /* Debajo de la tarjeta. Sale al descubrir el regalo, para no distraer antes. */
 .crear-tuyo {
+  grid-row: 3;
   margin-top: 1.25rem;
+  padding-bottom: 1.5rem;
   color: var(--blanco);
   font-size: 0.875rem;
   text-align: center;
