@@ -21,7 +21,7 @@ Web para regalar códigos de juegos y suscripciones con algo más de gracia que 
 
 ## Cómo está hecha
 
-HTML, CSS y JavaScript, sin frameworks ni compilación. La única librería es [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT), incluida en el proyecto, que dibuja los QR.
+HTML, CSS y JavaScript, sin frameworks ni compilación. La única librería es [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT), incluida en el proyecto, que dibuja los QR. Las imágenes del buscador salen de [Wikipedia](https://en.wikipedia.org). ¡Gracias!
 
 ```
 tira-de-esta/

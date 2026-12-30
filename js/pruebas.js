@@ -1,6 +1,5 @@
-// TEMPORAL: botón "Rellenar" para probar sin escribir. Solo sale en local.
-// Para quitarlo, borrar este archivo y las líneas de formulario.js que usan
-// ponerBotonRellenar. Usar siempre códigos inventados.
+// Botón "Rellenar" para probar sin escribir. Solo sale en local: en el ordenador y
+// en el móvil conectado a la misma wifi. Usar siempre códigos inventados.
 import { ENLACES_CANJE } from './configuracion.js';
 
 // Botones que se marcan
@@ -21,7 +20,7 @@ const TEXTOS = {
   mensaje: '¡Feliz cumpleaños! Espero que lo disfrutes tanto como yo. Cuando lo termines, me cuentas.',
 };
 
-const EN_LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
+const EN_LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname) || location.hostname.startsWith('192.168.1.');
 
 export function ponerBotonRellenar(alTerminar) {
   if (!EN_LOCAL) return;

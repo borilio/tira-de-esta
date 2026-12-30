@@ -33,7 +33,7 @@
 
       <ol id="stepper" class="stepper" aria-label="Pasos">
         <li><button type="button" data-paso="1"><span class="numero" aria-hidden="true">1</span> Estilo</button></li>
-        <li><button type="button" data-paso="2"><span class="numero" aria-hidden="true">2</span> Plataforma</button></li>
+        <li><button type="button" data-paso="2"><span class="numero" aria-hidden="true">2</span> Regalo</button></li>
         <li><button type="button" data-paso="3"><span class="numero" aria-hidden="true">3</span> Entrega</button></li>
         <li><button type="button" data-paso="4"><span class="numero" aria-hidden="true">4</span> Mensaje</button></li>
         <li><button type="button" data-paso="5"><span class="numero" aria-hidden="true">5</span> Compartir</button></li>
@@ -48,7 +48,7 @@
             <legend>Tema</legend>
           </fieldset>
 
-          <button type="submit" class="boton">Siguiente <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button type="submit" class="boton">Siguiente <span data-icono="siguiente"></span></button>
         </section>
 
         <section id="paso-2" aria-labelledby="titulo-paso-2" hidden>
@@ -71,12 +71,12 @@
 
           <div class="campo">
             <label for="campo-imagen">Enlace de la imagen <span class="opcional">(opcional)</span></label>
-            <input id="campo-imagen" type="url" maxlength="1500" placeholder="https://" aria-describedby="contador-imagen error-imagen estado-imagen">
+            <input id="campo-imagen" type="url" maxlength="1500" placeholder="Busca o pega un enlace" aria-describedby="contador-imagen error-imagen estado-imagen">
             <p id="contador-imagen" class="ayuda contador"></p>
             <p id="error-imagen" class="error"></p>
             <p id="estado-imagen" class="ayuda" role="status"></p>
             <div id="aviso-imagen" class="alerta" hidden>
-              <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v5M12 18v.01"/></svg>
+              <span data-icono="aviso"></span>
               <div>
                 <p class="titulo-alerta">La dirección de la imagen es muy larga</p>
                 <p>El enlace del regalo también lo será, y puede que no se pueda crear el QR. Si puedes, busca la imagen en otra página con una dirección más corta.</p>
@@ -85,8 +85,8 @@
           </div>
 
           <div class="navegacion">
-            <button type="button" class="boton boton-secundario" data-atras><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg> Atrás</button>
-            <button type="submit" class="boton">Siguiente <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+            <button type="button" class="boton boton-secundario" data-atras><span data-icono="atras"></span> Atrás</button>
+            <button type="submit" class="boton">Siguiente <span data-icono="siguiente"></span></button>
           </div>
         </section>
 
@@ -122,14 +122,13 @@
 
           <div id="bloque-canje" class="campo">
             <label for="campo-canje">Enlace para canjearlo <span class="opcional">(opcional)</span></label>
-            <input id="campo-canje" type="url" maxlength="1500" placeholder="https://" aria-describedby="ayuda-canje error-canje">
-            <p id="ayuda-canje" class="ayuda"></p>
+            <input id="campo-canje" type="url" maxlength="1500" placeholder="https://" aria-describedby="error-canje">
             <p id="error-canje" class="error"></p>
           </div>
 
           <div class="navegacion">
-            <button type="button" class="boton boton-secundario" data-atras><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg> Atrás</button>
-            <button type="submit" class="boton">Siguiente <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+            <button type="button" class="boton boton-secundario" data-atras><span data-icono="atras"></span> Atrás</button>
+            <button type="submit" class="boton">Siguiente <span data-icono="siguiente"></span></button>
           </div>
         </section>
 
@@ -153,43 +152,51 @@
           </div>
 
           <div class="navegacion">
-            <button type="button" class="boton boton-secundario" data-atras><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg> Atrás</button>
-            <button type="submit" class="boton">Generar enlace <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+            <button type="button" class="boton boton-secundario" data-atras><span data-icono="atras"></span> Atrás</button>
+            <button type="submit" class="boton">Generar enlace <span data-icono="siguiente"></span></button>
           </div>
         </section>
       </form>
 
       <section id="paso-5" class="resultado" aria-labelledby="titulo-paso-5" hidden>
-        <h2 id="titulo-paso-5" tabindex="-1">Tu enlace está listo</h2>
+        <div class="alerta alerta-listo">
+          <span class="fiesta" aria-hidden="true">🎉</span>
+          <div>
+            <h2 id="titulo-paso-5" tabindex="-1">¡Tu regalo está listo!</h2>
+            <p>Ya está todo hecho, solo te queda enviarlo.</p>
+          </div>
+        </div>
         <label for="enlace-generado">Enlace del regalo</label>
         <div class="con-boton">
           <input id="enlace-generado" type="text" readonly aria-describedby="contador-enlace">
           <button id="copiar-enlace" type="button" class="boton-campo" aria-label="Copiar enlace" title="Copiar enlace">
-            <svg class="icono icono-fino icono-copiar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg>
-            <svg class="icono icono-fino icono-hecho" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+            <span data-icono="copiar" class="icono-fino icono-copiar"></span>
+            <span data-icono="hecho" class="icono-fino icono-hecho"></span>
           </button>
         </div>
         <div class="bajo-campo">
           <p id="estado-enlace" class="ayuda" role="status"></p>
           <p id="contador-enlace" class="ayuda contador"></p>
         </div>
+        <div class="acciones">
+          <!-- Solo sale si el navegador puede abrir el menú de compartir del dispositivo -->
+          <button id="compartir" type="button" class="boton" hidden><span data-icono="compartir" class="icono-fino"></span> Compartir</button>
+          <a id="previsualizar" class="boton boton-secundario" target="_blank" rel="noopener noreferrer"><span data-icono="ver" class="icono-fino"></span> Previsualizar</a>
+          <button id="editar" type="button" class="boton boton-secundario"><span data-icono="editar" class="icono-fino"></span> Volver a editar</button>
+        </div>
         <div id="aviso-largo" class="alerta" hidden>
-          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v5M12 18v.01"/></svg>
+          <span data-icono="aviso"></span>
           <div>
             <p class="titulo-alerta">El enlace es un poco largo</p>
             <p>Por WhatsApp irá bien, pero puede dar problemas por email o en un código QR. Para acortarlo, usa una imagen con una dirección más corta o reduce el mensaje.</p>
           </div>
         </div>
         <div class="alerta alerta-importante">
-          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg>
+          <span data-icono="candado"></span>
           <div>
             <p class="titulo-alerta">Compártelo SOLO con su destinatario</p>
             <p>Cualquiera que tenga este enlace puede <span id="riesgo-enlace"></span>. Envíalo por un canal seguro, como un mensaje privado, y no lo publiques en grupos ni en redes sociales.</p>
           </div>
-        </div>
-        <div class="acciones">
-          <a id="previsualizar" class="boton boton-secundario" target="_blank" rel="noopener noreferrer"><svg class="icono icono-fino" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg> Previsualizar</a>
-          <button id="editar" type="button" class="boton boton-secundario"><svg class="icono icono-fino" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-5L16 4l4 4L9 19zM13 7l4 4"/></svg> Volver a editar</button>
         </div>
 
         <div class="bloque-qr">
@@ -198,12 +205,15 @@
           <div id="contenido-qr" hidden>
             <canvas id="qr" class="qr" role="img" aria-label="Código QR con el enlace del regalo"></canvas>
             <div class="acciones">
-              <button id="imprimir-qr" type="button" class="boton boton-secundario"><svg class="icono icono-fino" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H3V8h18v9h-4M7 14h10v7H7z"/></svg> Imprimir</button>
-              <button id="descargar-qr" type="button" class="boton boton-secundario"><svg class="icono icono-fino" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg> Descargar</button>
+              <button id="imprimir-qr" type="button" class="boton boton-secundario"><span data-icono="imprimir" class="icono-fino"></span> Imprimir</button>
+              <button id="descargar-qr" type="button" class="boton boton-secundario"><span data-icono="descargar" class="icono-fino"></span> Descargar</button>
             </div>
           </div>
         </div>
       </section>
+
+      <!-- Solo en el móvil, donde la vista previa queda debajo y no se ve -->
+      <button id="ver-previa" type="button" class="ver-previa"><span data-icono="abajo"></span> Vista previa <span data-icono="abajo"></span></button>
     </div>
 
     <!-- La tarjeta de la vista 2 se coloca aquí mientras se crea el regalo -->
@@ -220,15 +230,15 @@
           <p class="actualizacion">Última actualización: <time id="fecha-version"></time></p>
         </div>
 
-        <section aria-labelledby="titulo-privacidad">
-          <h2 id="titulo-privacidad">Tus códigos son solo tuyos</h2>
+        <details>
+          <summary>Tus códigos son solo tuyos</summary>
           <p>Todo se hace en tu navegador. El código y el mensaje van dentro del propio enlace: ni se envían a un servidor ni se guardan. El código de la web es público y puedes verlo en <a href="https://github.com/borilio/tira-de-esta" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
-        </section>
+        </details>
 
-        <section aria-labelledby="titulo-legal">
-          <h2 id="titulo-legal">Aviso legal</h2>
+        <details>
+          <summary>Aviso legal</summary>
           <p>TiraDeEsta no tiene ninguna relación con las marcas mencionadas, ni cuenta con su patrocinio o aprobación. Steam, Xbox, PlayStation, Nintendo y sus logotipos son propiedad de sus respectivos dueños.</p>
-        </section>
+        </details>
       </div>
     </footer>
   </main>
@@ -259,9 +269,11 @@
         <ellipse cx="160" cy="263" rx="108" ry="10" fill-opacity=".35"/>
         <g class="temblor">
           <!-- Luz: alrededor de la rendija, hacia arriba al abrirse y en la propia rendija -->
-          <ellipse class="halo" cx="160" cy="124" rx="175" ry="85" fill="url(#degradado-halo)"/>
-          <path class="haz" d="M80 130-60-300h440L240 130z" fill="url(#degradado-haz)"/>
-          <rect class="rendija" x="74" y="82" width="172" height="48" fill="url(#degradado-rendija)"/>
+          <g class="luces">
+            <ellipse class="halo" cx="160" cy="124" rx="175" ry="85" fill="url(#degradado-halo)"/>
+            <path class="haz" d="M80 130-60-300h440L240 130z" fill="url(#degradado-haz)"/>
+            <rect class="rendija" x="74" y="82" width="172" height="48" fill="url(#degradado-rendija)"/>
+          </g>
 
           <g id="caja-cuerpo">
             <rect class="pintura" x="72" y="128" width="176" height="134" rx="5"/>
@@ -347,7 +359,7 @@
         </div>
 
         <img id="tarjeta-imagen" class="caratula" referrerpolicy="no-referrer" hidden>
-        <div id="hueco-dibujo" class="hueco-dibujo"></div>
+        <img id="tarjeta-pegatina" class="pegatina" alt="">
 
         <p id="tarjeta-nombre" class="nombre-regalo" hidden></p>
         <h1 id="tarjeta-titulo">Tienes un regalo</h1>
@@ -362,13 +374,13 @@
             <div class="codigo">
               <p id="tarjeta-codigo"></p>
               <button id="copiar-codigo" type="button" class="copiar" aria-label="Copiar código" title="Copiar código">
-                <svg class="icono icono-copiar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg>
-                <svg class="icono icono-hecho" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+                <span data-icono="copiar" class="icono-copiar"></span>
+                <span data-icono="hecho" class="icono-hecho"></span>
               </button>
             </div>
             <p id="estado-codigo" class="ayuda" role="status"></p>
             <a id="canjear" class="boton canjear" target="_blank" rel="noopener noreferrer" hidden>
-              Canjear <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>
+              Canjear <span data-icono="abrir"></span>
             </a>
             <p id="destino-canje" class="ayuda" hidden></p>
           </div>
@@ -399,5 +411,35 @@
       <p id="mensaje-error"></p>
     </div>
   </main>
+
+  <!-- Lo abren los botones de ayuda. Sus textos están en configuracion.js -->
+  <dialog id="dialogo-ayuda" class="dialogo" aria-labelledby="titulo-ayuda">
+    <div>
+      <h2 id="titulo-ayuda"></h2>
+      <p id="texto-ayuda"></p>
+      <ul id="consejos-ayuda"></ul>
+      <button type="button" class="boton" data-cerrar>Entendido</button>
+    </div>
+  </dialog>
+
+  <!-- Buscador de imágenes. Lo maneja buscador.js -->
+  <dialog id="dialogo-buscador" class="dialogo dialogo-buscador" aria-labelledby="titulo-buscador">
+    <div>
+      <h2 id="titulo-buscador">Buscar imagen</h2>
+      <form id="formulario-buscador" class="buscador">
+        <div class="con-boton">
+          <input id="texto-buscador" type="text" maxlength="100" placeholder="Nombre del juego" aria-label="Qué buscar" enterkeyhint="search" autocomplete="off">
+          <button id="vaciar-buscador" type="button" class="boton-campo borrar" aria-label="Borrar" title="Borrar"><span data-icono="borrar"></span></button>
+        </div>
+        <button type="submit" class="boton" aria-label="Buscar" title="Buscar"><span data-icono="buscar" class="icono-fino"></span></button>
+      </form>
+      <button type="button" class="cerrar" data-cerrar aria-label="Cerrar" title="Cerrar"><span data-icono="borrar"></span></button>
+      <div id="hallazgos" class="hallazgos" tabindex="-1">
+        <p id="estado-buscador" class="ayuda" role="status"></p>
+        <div id="resultados-buscador" class="miniaturas"></div>
+      </div>
+      <p class="ayuda">Cortesía de Wikipedia. ¡Gracias 🫶!</p>
+    </div>
+  </dialog>
 </body>
 </html>

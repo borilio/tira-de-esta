@@ -1,5 +1,7 @@
-import { ENLACE_LARGO, ENLACES_CANJE, FECHA_ACTUALIZACION, IMAGEN_LARGA, NOMBRE_VERSION, VERSION_WEB } from './configuracion.js';
+import { abrirBuscador, prepararBuscador } from './buscador.js';
+import { AYUDAS, COMPARTIR, ENLACE_LARGO, ENLACES_CANJE, FECHA_ACTUALIZACION, IMAGEN_LARGA, NOMBRE_VERSION, VERSION_WEB } from './configuracion.js';
 import { codificarRegalo, limpiarUrl } from './enlace.js';
+import { crearIcono } from './iconos.js';
 import { aplicarColores, buscarPlataforma, listarPlataformas, OTRA } from './plataformas.js';
 import { ponerBotonRellenar } from './pruebas.js';
 import { descargarQr, dibujarQr, imprimirQr } from './qr.js';
@@ -38,6 +40,12 @@ export function iniciarFormulario() {
 
   crearBotones();
   crearBotonesCampo();
+  prepararDialogos();
+  prepararBuscador((url) => {
+    // Sin llevar el foco al campo, que en el móvil abriría el teclado
+    elemento('campo-imagen').value = url;
+    elemento('campo-imagen').dispatchEvent(new Event('input', { bubbles: true }));
+  });
   prepararPrevia();
 
   formulario.addEventListener('input', (evento) => {
@@ -49,7 +57,6 @@ export function iniciarFormulario() {
       temporizador = setTimeout(actualizarImagen, evento.target.value ? ESPERA_IMAGEN : 0);
     }
     medirImagen();
-    explicarCanje();
     actualizarBotonesCampo();
     pintarPrevia();
   });
@@ -71,6 +78,8 @@ export function iniciarFormulario() {
   }
   elemento('editar').addEventListener('click', () => irAPaso(1));
   elemento('copiar-enlace').addEventListener('click', copiarEnlace);
+  elemento('compartir').hidden = !navigator.share;
+  elemento('compartir').addEventListener('click', compartirEnlace);
   ponerBotonRellenar(() => {
     pasoMaximo = ULTIMO_PASO;
     if (pasoActual === ULTIMO_PASO) generarEnlace();
@@ -88,7 +97,6 @@ export function iniciarFormulario() {
   actualizarPlataforma();
   actualizarImagen();
   medirImagen();
-  explicarCanje();
   actualizarBotonesCampo();
   pintarPrevia();
 }
@@ -100,7 +108,8 @@ function botonesStepper() {
 function actualizarStepper() {
   for (const boton of botonesStepper()) {
     const paso = Number(boton.dataset.paso);
-    const terminado = paso < pasoMaximo && paso !== pasoActual;
+    // En el último ya está todo hecho, también él
+    const terminado = pasoActual === ULTIMO_PASO || (paso < pasoMaximo && paso !== pasoActual);
 
     boton.disabled = paso > pasoMaximo;
     boton.classList.toggle('terminado', terminado);
@@ -185,49 +194,78 @@ function crearBoton(grupo, { id, nombre }, dibujo) {
 
 // Añade a cada campo de texto una X que lo vacía. El de canje lleva además,
 // en el mismo sitio y solo si está vacío, un botón para recuperar su dirección.
+// La ayuda va aparte, solo en los campos que tienen texto en AYUDAS.
 function crearBotonesCampo() {
   for (const campo of elemento('formulario').querySelectorAll('.campo input, .campo textarea')) {
     const caja = document.createElement('div');
     caja.className = 'con-boton';
     campo.replaceWith(caja);
-    caja.append(campo, crearBotonCampo(campo, 'borrar', `Borrar: ${textoEtiqueta(campo)}`, 'M6 6l12 12M18 6 6 18', () => ''));
+    caja.append(campo, crearBotonCampo('borrar', `Borrar: ${textoEtiqueta(campo)}`, () => escribir(campo, '')));
   }
 
   const canje = elemento('campo-canje');
-  canje.after(crearBotonCampo(canje, 'restaurar', 'Restaurar la página de canje', 'M4 4v6h6M4.500 10A8.500 8.500 0 1 1 4 14', () => ENLACES_CANJE[plataformaElegida()]));
+  canje.after(crearBotonCampo('restaurar', 'Restaurar la página de canje', () => {
+    escribir(canje, ENLACES_CANJE[plataformaElegida()]);
+  }));
+
+  // Siempre a la vista, para poder buscar otra imagen sin borrar la que hay.
+  elemento('campo-imagen').parentElement.append(crearBotonCampo('buscar', 'Buscar imagen', () => {
+    abrirBuscador(valor('nombre'));
+  }));
+
+  for (const [id, ayuda] of Object.entries(AYUDAS)) {
+    const titulo = textoEtiqueta(elemento(id));
+    const caja = elemento(id).parentElement;
+    caja.classList.add('con-ayuda');
+    caja.append(crearBotonCampo('interrogacion', `Ayuda: ${titulo}`, () => abrirAyuda(titulo, ayuda)));
+  }
 }
 
-function crearBotonCampo(campo, clase, etiqueta, trazo, obtenerValor) {
+// La clase del botón es también el nombre de su icono.
+function crearBotonCampo(clase, etiqueta, alPulsar) {
   const boton = document.createElement('button');
   boton.type = 'button';
   boton.className = `boton-campo ${clase}`;
   boton.title = etiqueta;
   boton.setAttribute('aria-label', etiqueta);
-  boton.append(crearIcono(trazo));
-  boton.addEventListener('click', () => {
-    campo.value = obtenerValor();
-    // Avisa como si se hubiera escrito a mano, para que se actualice todo.
-    campo.dispatchEvent(new Event('input', { bubbles: true }));
-    campo.focus();
-  });
+  boton.append(crearIcono(clase));
+  boton.addEventListener('click', alPulsar);
   return boton;
+}
+
+// Avisa como si se hubiera escrito a mano, para que se actualice todo.
+function escribir(campo, texto) {
+  campo.value = texto;
+  campo.dispatchEvent(new Event('input', { bubbles: true }));
+  campo.focus();
+}
+
+function abrirAyuda(titulo, { texto, consejos = [] }) {
+  elemento('titulo-ayuda').textContent = titulo;
+  elemento('texto-ayuda').textContent = texto;
+  elemento('consejos-ayuda').hidden = !consejos.length;
+  elemento('consejos-ayuda').replaceChildren(...consejos.map((consejo) => {
+    const punto = document.createElement('li');
+    punto.textContent = consejo;
+    return punto;
+  }));
+  elemento('dialogo-ayuda').showModal();
+}
+
+// Se cierran con su botón, con Escape o pulsando fuera, que es pulsar en el propio
+// diálogo y no en lo que lleva dentro.
+function prepararDialogos() {
+  for (const dialogo of document.querySelectorAll('.dialogo')) {
+    dialogo.querySelector('[data-cerrar]').addEventListener('click', () => dialogo.close());
+    dialogo.addEventListener('click', (evento) => {
+      if (evento.target === dialogo) dialogo.close();
+    });
+  }
 }
 
 // Texto de la etiqueta del campo, sin el "(opcional)".
 function textoEtiqueta(campo) {
   return document.querySelector(`label[for="${campo.id}"]`).firstChild.textContent.trim();
-}
-
-function crearIcono(trazo) {
-  const espacio = 'http://www.w3.org/2000/svg';
-  const icono = document.createElementNS(espacio, 'svg');
-  icono.setAttribute('class', 'icono');
-  icono.setAttribute('viewBox', '0 0 24 24');
-  icono.setAttribute('aria-hidden', 'true');
-  const linea = document.createElementNS(espacio, 'path');
-  linea.setAttribute('d', trazo);
-  icono.append(linea);
-  return icono;
 }
 
 function actualizarBotonesCampo() {
@@ -262,34 +300,23 @@ function proponer(nombreCampo, propuesta) {
   propuestas[nombreCampo] = propuesta;
 }
 
-function explicarCanje() {
-  const automatico = ENLACES_CANJE[plataformaElegida()];
-  const { nombre } = buscarPlataforma(plataformaElegida());
-  const escrito = valor('canje');
-
-  let ayuda;
-  if (!escrito) {
-    ayuda = 'Escribe aquí la página donde se canjea el código para mostrar el botón de "Canjear".';
-  } else if (escrito === automatico) {
-    ayuda = `Es la página de canje de ${nombre}. Cámbiala si quieres personalizarla o si tienes otra. Borra su contenido para no mostrar el botón de "Canjear".`;
-  } else {
-    ayuda = 'El botón "Canjear" de la tarjeta llevará a esta página.';
-  }
-  elemento('ayuda-canje').textContent = ayuda;
-}
-
 // La vista previa es la tarjeta real, colocada junto al formulario.
 function prepararPrevia() {
   const hueco = elemento('hueco-previa');
   hueco.append(elemento('tarjeta'));
   iniciarTarjeta(hueco);
 
+  elemento('ver-previa').addEventListener('click', () => {
+    const sinAnimaciones = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    hueco.scrollIntoView({ behavior: sinAnimaciones ? 'auto' : 'smooth' });
+  });
+
   const estado = elemento('estado-imagen');
   elemento('tarjeta-imagen').addEventListener('load', () => {
     estado.textContent = 'La imagen se ve bien.';
   });
   elemento('tarjeta-imagen').addEventListener('error', () => {
-    estado.textContent = 'La imagen no carga. Prueba con otra o se mostrará un diseño de regalo.';
+    estado.textContent = 'La imagen no carga. Prueba con otra o saldrá el dibujo del estilo.';
   });
 }
 
@@ -314,7 +341,7 @@ function actualizarImagen() {
   if (url && url === imagenPrevia) return;
 
   if (url) estado.textContent = 'Cargando imagen...';
-  else estado.textContent = texto ? ERROR_URL : 'Si no pones ninguna, se mostrará un diseño de regalo.';
+  else estado.textContent = texto ? ERROR_URL : 'Si no pones ninguna, sale el dibujo del estilo que has elegido.';
 
   imagenPrevia = url;
   pintarPrevia();
@@ -401,6 +428,18 @@ async function mostrarQr(enlace) {
     elemento('contenido-qr').hidden = false;
   } catch {
     ayuda.textContent = 'No se ha podido crear el QR. Recarga la página e inténtalo otra vez.';
+  }
+}
+
+// Abre el menú de compartir del propio dispositivo (WhatsApp, correo...), sin pasar por
+// ninguna web. Los navegadores solo lo permiten con https o en localhost.
+async function compartirEnlace() {
+  try {
+    await navigator.share({ ...COMPARTIR, url: elemento('enlace-generado').value });
+  } catch (error) {
+    // Cerrar el menú sin elegir nada no es un fallo
+    if (error.name === 'AbortError') return;
+    elemento('estado-enlace').textContent = 'No se ha podido abrir el menú de compartir. Copia el enlace.';
   }
 }
 

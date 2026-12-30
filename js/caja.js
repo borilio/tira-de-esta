@@ -40,6 +40,8 @@ const GUION = [
   { momento: 3150, grados: 8, estira: 1.4 },
 ];
 
+const ESPERA = 1500; // Milisegundos con la caja abierta antes de que salga la tarjeta. Mientras, asoma
+const ASOMO = 0.3; // Trozo de tarjeta que se ve al asomar, respecto al alto de la caja
 const DURACION_SALIDA = 2800; // De la tarjeta, desde la caja hasta su sitio
 const SIN_ANIMACIONES = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -173,6 +175,7 @@ export function prepararCaja({ para }, alAbrir) {
     nudo.ligereza = 1; // La cinta se suelta de la caja y se queda en el dedo
     escena.classList.add('abierta');
     escena.style.setProperty('--sentido', lado < 0 ? -1 : 1); // La tapa vuela hacia donde se tiraba
+    escena.style.setProperty('--espera', `${ESPERA}ms`);
     elemento('luz').hidden = false;
     alAbrir();
     if (SIN_ANIMACIONES) {
@@ -342,16 +345,35 @@ function sacarTarjeta(caja) {
   const flotando = Math.min((0.62 * innerHeight) / sitio.height, (0.62 * innerWidth) / sitio.width);
   const saliendo = Math.min((0.85 * caja.width) / sitio.width, (medio - 16) / sitio.height, flotando);
 
+  // Asomada, lo más grande que puede ser sin salirse de la caja por abajo ni por los lados
+  const asomo = ASOMO * caja.height;
+  const asomada = Math.min((0.95 * caja.height + asomo) / sitio.height, (0.85 * caja.width) / sitio.width);
+
   const en = (x, y, escala) =>
     `translate(${x - sitio.left - sitio.width / 2}px, ${y - sitio.top - sitio.height / 2}px) scale(${escala})`;
+  const escondida = en(centro, medio, dentro);
+  const asomando = en(centro, caja.top - asomo + (asomada * sitio.height) / 2, asomada);
 
-  return tarjeta.animate([
-    { transform: en(centro, medio, dentro), easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)' },
+  const salida = tarjeta.animate([
+    { transform: escondida, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)' },
     { transform: en(centro, medio - (saliendo * sitio.height) / 2, saliendo), offset: 0.28, easing: 'ease-in-out' },
     { transform: en(innerWidth / 2, innerHeight / 2, flotando), offset: 0.5, easing: 'ease-in-out' },
     { transform: en(innerWidth / 2, innerHeight / 2 - 8, flotando * 1.05), offset: 0.74, easing: 'ease-in-out' },
     { transform: 'none' },
-  ], { duration: DURACION_SALIDA });
+  ], { duration: DURACION_SALIDA, delay: ESPERA, fill: 'backwards' });
+
+  // Antes, cuando ya ha pasado la tapa, asoma, mira a los lados y se vuelve a esconder.
+  // Va después de la otra animación para mandar sobre ella mientras dura.
+  tarjeta.animate([
+    { transform: `${escondida} rotate(0deg)` },
+    { transform: `${escondida} rotate(0deg)`, offset: 0.5, easing: 'ease-out' },
+    { transform: `${asomando} rotate(-4deg)`, offset: 0.63, easing: 'ease-in-out' },
+    { transform: `${asomando} rotate(4deg)`, offset: 0.8, easing: 'ease-in' },
+    { transform: `${escondida} rotate(0deg)`, offset: 0.93 },
+    { transform: `${escondida} rotate(0deg)` },
+  ], { duration: ESPERA });
+
+  return salida;
 }
 
 // Desde la boca de la caja, del color de la luz.

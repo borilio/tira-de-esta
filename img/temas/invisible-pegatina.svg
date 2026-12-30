@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <!-- El amigo invisible: solo se le ven el sombrero, el antifaz y la sonrisa -->
+  <!-- Borde blanco de pegatina, para que se vea sobre cualquier color de tarjeta -->
+  <g fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M70 92C70 38 84 22 102 30 113 35 127 35 138 30 156 22 170 38 170 92z"/>
+    <ellipse cx="120" cy="92" rx="90" ry="15"/>
+    <path d="M100 100h40v16h-40z"/>
+    <path transform="translate(120 142) scale(6.200)" stroke-width="2.260" d="M-14-5C-8-8-3-5 0-3 3-5 8-8 14-5 15 3 10 7 5 6 3 5.500 1.500 3 0 3S-3 5.500-5 6C-10 7-15 3-14-5z"/>
+    <path d="M90 200Q122 222 152 196" fill="none" stroke-width="23"/>
+  </g>
+  <!-- Antifaz -->
+  <g transform="translate(120 142) scale(6.200)">
+    <path d="M-14-5C-8-8-3-5 0-3 3-5 8-8 14-5 15 3 10 7 5 6 3 5.500 1.500 3 0 3S-3 5.500-5 6C-10 7-15 3-14-5z" fill="#ff8fb1"/>
+    <path d="M0-3C3-5 8-8 14-5 15 3 10 7 5 6 3 5.500 1.500 3 0 3z" fill="#2a1a4a" fill-opacity=".12"/>
+  </g>
+  <!-- Ojos, mirando de reojo -->
+  <ellipse cx="80" cy="142" rx="19" ry="14" fill="#fff"/>
+  <ellipse cx="160" cy="142" rx="19" ry="14" fill="#fff"/>
+  <circle cx="88" cy="142" r="9" fill="#2a1a4a"/>
+  <circle cx="168" cy="142" r="9" fill="#2a1a4a"/>
+  <circle cx="91" cy="139" r="3" fill="#fff"/>
+  <circle cx="171" cy="139" r="3" fill="#fff"/>
+  <!-- Sombrero -->
+  <path d="M70 92C70 38 84 22 102 30 113 35 127 35 138 30 156 22 170 38 170 92z" fill="#4b2a86"/>
+  <path d="M70.800 62Q120 70 169.200 62L170 92H70z" fill="#ffc93c"/>
+  <ellipse cx="120" cy="92" rx="90" ry="15" fill="#4b2a86"/>
+  <path d="M30 92A90 15 0 0 0 210 92Q120 112 30 92z" fill="#2a1a4a" fill-opacity=".45"/>
+  <!-- Sonrisa -->
+  <path d="M90 200Q122 222 152 196" fill="none" stroke="#2a1a4a" stroke-width="9" stroke-linecap="round"/>
+</svg>

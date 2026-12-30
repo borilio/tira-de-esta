@@ -1,6 +1,7 @@
 import { prepararCaja } from './caja.js';
 import { leerRegalo } from './enlace.js';
 import { iniciarFormulario } from './formulario.js';
+import { ponerIconos } from './iconos.js';
 import { prepararRevelado } from './revelado.js';
 import { iniciarTarjeta, pintarTarjeta } from './tarjeta.js';
 
@@ -13,6 +14,8 @@ function mostrarVista(nombre) {
   document.body.dataset.vista = nombre;
   document.getElementById(`vista-${nombre}`).hidden = false;
 }
+
+ponerIconos();
 
 const { estado, regalo } = leerRegalo(location.hash);
 

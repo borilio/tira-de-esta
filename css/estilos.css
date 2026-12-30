@@ -1,5 +1,6 @@
 :root {
   --rojo: #b52a19;
+  --verde: #146c2e;
   --tinta: #1d2a4d;
   --tinta-suave: #55607d;
   --fondo: #eef1f6;
@@ -148,6 +149,12 @@ h2 {
   color: var(--blanco);
 }
 
+/* En el último paso están todos hechos, también él */
+.stepper .terminado[aria-current] .numero {
+  border-color: var(--verde);
+  background: var(--verde);
+}
+
 #formulario h2 {
   margin-bottom: 1rem;
 }
@@ -224,6 +231,238 @@ textarea {
 
 .boton-campo:focus-visible {
   outline-offset: -4px;
+}
+
+.interrogacion .icono,
+.buscar .icono {
+  width: 1.375rem;
+  height: 1.375rem;
+  stroke-width: 2;
+}
+
+/* De color, para que se vea que se puede buscar */
+.buscar {
+  color: var(--claro);
+}
+
+/* La ayuda va siempre a la derecha, y el otro botón a su lado */
+.con-ayuda .boton-campo:not(.interrogacion) {
+  right: 2.5rem;
+}
+
+.con-ayuda:has(.boton-campo:not(.interrogacion, [hidden])) input {
+  padding-right: 5.5rem;
+}
+
+/* En la imagen la lupa va entre los dos */
+.con-ayuda:has(.buscar) .borrar {
+  right: 5rem;
+}
+
+.con-ayuda:has(.buscar):has(.borrar:not([hidden])) input {
+  padding-right: 8rem;
+}
+
+/* Sin relleno propio, para distinguir si se pulsa dentro o fuera */
+.dialogo {
+  width: min(24rem, 100vw - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio);
+  color: var(--tinta);
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 35%);
+}
+
+.dialogo::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.dialogo > div {
+  padding: 1.25rem;
+}
+
+.dialogo p {
+  margin: 0.5rem 0 1.25rem;
+}
+
+.dialogo ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+/* Buscador de imágenes. Si no cabe en la pantalla, el navegador lo recorta. Mide siempre
+   lo mismo y solo se desplazan las imágenes */
+.dialogo-buscador {
+  width: 46rem;
+  height: 40rem;
+  overflow: hidden;
+}
+
+.dialogo-buscador > div {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  height: 100%;
+  padding: 1rem 1.25rem;
+}
+
+.dialogo .ayuda {
+  margin: 0.5rem 0 0;
+}
+
+/* En un círculo, para distinguirla de la X que vacía el campo */
+.cerrar {
+  position: absolute;
+  top: 0.8125rem;
+  right: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #e6e9f2;
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.cerrar:hover {
+  background: #d0d6e4;
+}
+
+.cerrar .icono {
+  width: 1rem;
+  height: 1rem;
+}
+
+.buscador {
+  display: flex;
+  margin-top: 1rem;
+  border-radius: var(--radio);
+}
+
+/* El borde del foco rodea la barra entera: solo en el campo, pisaría la lupa */
+.buscador:has(input:focus-visible) {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+.buscador input:focus-visible {
+  outline: none;
+}
+
+.buscador .con-boton {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.buscador input {
+  border-radius: var(--radio) 0 0 var(--radio);
+}
+
+.buscador input:placeholder-shown + .borrar {
+  display: none;
+}
+
+.buscador .boton {
+  width: 3.5rem;
+  padding: 0;
+  border-radius: 0 var(--radio) var(--radio) 0;
+}
+
+.buscador .boton:focus-visible {
+  outline-color: var(--blanco);
+  outline-offset: -7px;
+}
+
+.buscador .boton .icono {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+/* El margen negativo deja sitio al borde de la imagen señalada */
+.hallazgos {
+  position: relative;
+  margin: 0.25rem -0.25rem 0;
+  padding: 0 0.25rem 0.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Barra de carga, debajo del campo. Se mueve más abajo, con las demás animaciones */
+.buscando::before {
+  content: "";
+  position: absolute;
+  top: 0.375rem;
+  right: 0.25rem;
+  left: 0.25rem;
+  height: 4px;
+  border-radius: 2px;
+  background: #e6e9f2 linear-gradient(var(--claro), var(--claro)) no-repeat;
+}
+
+/* Sin imágenes, el mensaje va en el centro */
+.hallazgos:has(.miniaturas:empty) {
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.miniaturas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.miniaturas:empty {
+  display: none;
+}
+
+.miniatura {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.miniatura img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  background: #e6e9f2;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 25%);
+  object-fit: cover;
+}
+
+.miniatura:hover img {
+  outline: 3px solid var(--claro);
+}
+
+.miniatura span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+@media (min-width: 40rem) {
+  .miniaturas {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 
 [aria-invalid="true"] {
@@ -462,8 +701,26 @@ textarea {
   image-rendering: pixelated;
 }
 
-.resultado h2 {
-  margin-bottom: 0.75rem;
+/* Lo primero del último paso, para que se vea que ya no queda nada por hacer */
+.alerta-listo {
+  align-items: center;
+  margin: 0 0 1.25rem;
+  border-color: var(--verde);
+  background: #e6f6ea;
+}
+
+.alerta-listo h2 {
+  color: var(--verde);
+}
+
+.fiesta {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* A todo el ancho, encima de los otros dos */
+#compartir {
+  grid-column: 1 / -1;
 }
 
 .banner {
@@ -502,6 +759,28 @@ textarea {
   padding: 1.5rem 1rem 2.5rem;
 }
 
+/* Flota abajo mientras se rellena el formulario y se para encima de la vista previa */
+.ver-previa {
+  position: sticky;
+  bottom: 0.75rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin: 1.5rem auto 0;
+  padding: 0 1.125rem;
+  border: 2px solid var(--blanco);
+  border-radius: 2rem;
+  background: var(--claro);
+  color: var(--blanco);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 35%);
+  cursor: pointer;
+}
+
 .vista-previa {
   flex: 1;
   padding: 1.5rem 1rem 3rem;
@@ -527,24 +806,70 @@ textarea {
   font-size: 0.875rem;
 }
 
-/* También el borde del foco en blanco: en azul no se vería sobre el pie */
 .pie a {
   color: var(--blanco);
   font-weight: 600;
+}
+
+/* En azul no se vería sobre el pie */
+.pie :focus-visible {
   outline-color: var(--blanco);
 }
 
 .pie-contenido {
   display: grid;
-  gap: 1.75rem;
+  gap: 1rem;
   max-width: 72rem;
   margin: 0 auto;
 }
 
-.pie h2 {
-  margin-bottom: 0.375rem;
+/* Textos plegados: se abren al pulsar su título */
+.pie details {
+  align-self: start;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: var(--radio);
+  background: rgb(255 255 255 / 6%);
+}
+
+.pie summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radio);
   color: var(--blanco);
   font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pie summary:hover {
+  background: rgb(255 255 255 / 8%);
+}
+
+/* Quita el triángulo en Safari. En los demás ya no sale, por el display. */
+.pie summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Flecha: hacia abajo cerrado y hacia arriba abierto */
+.pie summary::after {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-25%) rotate(45deg);
+}
+
+.pie [open] summary::after {
+  transform: translateY(25%) rotate(225deg);
+}
+
+.pie details p {
+  padding: 0 1rem 1rem;
 }
 
 .pie-marca {
@@ -608,6 +933,13 @@ textarea {
 
 .icono-fino {
   stroke-width: 2;
+}
+
+/* Los logos son siluetas, sin línea */
+.icono-relleno {
+  fill: currentColor;
+  fill-rule: evenodd;
+  stroke: none;
 }
 
 .boton:hover {
@@ -756,8 +1088,16 @@ textarea {
   box-shadow: 0 10px 28px rgb(0 0 0 / 50%);
 }
 
-.hueco-dibujo {
-  height: 9rem;
+/* Dibujo del tema, cuando el regalo no lleva imagen */
+.pegatina {
+  display: block;
+  height: 13rem;
+  margin: 0.75rem auto 0;
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / 40%));
+}
+
+.pegatina.esperando {
+  visibility: hidden;
 }
 
 .nombre-regalo {
@@ -1013,6 +1353,7 @@ textarea {
   --lado: 0; /* Hacia dónde se tira: -1 es la izquierda y 1 la derecha. También de caja.js */
   --sentido: 1; /* Hacia dónde sale volando la tapa: -1 o 1 */
   --sacudida: 0; /* La fuerza de cada sacudida de la caja, de 0 a 1 */
+  --espera: 0s; /* Lo que tarda la tarjeta en empezar a salir. También de caja.js */
   --alto-caja: min(22rem, 58vh);
   --boca: 60%; /* Altura a la que se abre la caja, para el destello */
   position: fixed;
@@ -1149,6 +1490,61 @@ textarea {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .fiesta {
+    animation: festejar 0.6s ease-out;
+  }
+
+  @keyframes festejar {
+    from {
+      transform: scale(0) rotate(-60deg);
+    }
+
+    60% {
+      transform: scale(1.4) rotate(15deg);
+    }
+  }
+
+  /* Va de lado a lado hasta que llegan las imágenes */
+  .buscando::before {
+    background-size: 35% 100%;
+    animation: cargar 0.9s infinite alternate ease-in-out;
+  }
+
+  @keyframes cargar {
+    from {
+      background-position: 0 0;
+    }
+
+    to {
+      background-position: 100% 0;
+    }
+  }
+
+  /* Dos botes y un descanso, para llamar la atención sin cansar */
+  .ver-previa {
+    animation: botar 3s infinite;
+  }
+
+  @keyframes botar {
+    0%,
+    24%,
+    40%,
+    100% {
+      transform: none;
+      animation-timing-function: ease-out;
+    }
+
+    12% {
+      transform: translateY(-0.875rem);
+      animation-timing-function: ease-in;
+    }
+
+    32% {
+      transform: translateY(-0.375rem);
+      animation-timing-function: ease-in;
+    }
+  }
+
   /* Los motivos del tema se mueven detrás de la tarjeta. Cada vuelta avanza
      lo que mide el dibujo (240px), para que no se note el salto. */
   [data-tema] {
@@ -1233,6 +1629,24 @@ textarea {
     transition: opacity 0.3s;
   }
 
+  /* Se calma mientras la tarjeta asoma, porque la taparía. A la vez que en caja.js */
+  .abierta .luces {
+    animation: calmar var(--espera) ease-in-out;
+  }
+
+  @keyframes calmar {
+    0%,
+    45%,
+    100% {
+      opacity: 1;
+    }
+
+    60%,
+    85% {
+      opacity: 0.25;
+    }
+  }
+
   .abierta .lazo {
     transform-origin: 160px 86px;
     animation: desatar 0.25s ease-in forwards;
@@ -1263,7 +1677,7 @@ textarea {
   }
 
   .abierta .base {
-    animation: caer 0.55s 0.78s ease-in forwards;
+    animation: caer 0.55s calc(var(--espera) + 0.78s) ease-in forwards;
   }
 
   @keyframes caer {
@@ -1440,6 +1854,10 @@ textarea {
     padding: 0 2rem;
   }
 
+  .ver-previa {
+    display: none;
+  }
+
   #vista-formulario {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1453,7 +1871,7 @@ textarea {
 
   .pie-contenido {
     grid-template-columns: 1fr 1fr;
-    gap: 1.75rem 3rem;
+    gap: 1.25rem 2rem;
   }
 
   .pie-marca {
@@ -1481,6 +1899,7 @@ textarea {
   .imprimiendo-qr .banner,
   .imprimiendo-qr .pie,
   .imprimiendo-qr .vista-previa,
+  .imprimiendo-qr .ver-previa,
   .imprimiendo-qr h1,
   .imprimiendo-qr .stepper,
   .imprimiendo-qr #paso-5 > :not(.bloque-qr),

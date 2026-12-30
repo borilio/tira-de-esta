@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <!-- Borde blanco de pegatina, para que se vea sobre cualquier color de tarjeta -->
+  <g fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="48" y="118" width="144" height="100" rx="6"/>
+    <rect x="38" y="90" width="164" height="34" rx="6"/>
+    <g transform="translate(52.8 40) scale(4.2)" stroke-width="6.4">
+      <path d="M16 10C12 3 3 2 3 9s9 6 13 1z"/>
+      <path d="M16 10c4-7 13-8 13-1s-9 6-13 1z"/>
+    </g>
+  </g>
+  <!-- Caja -->
+  <rect x="48" y="118" width="144" height="100" rx="6" fill="#7fe3e0"/>
+  <g fill="#fff" fill-opacity=".45">
+    <path transform="translate(70 152)" d="M0-8 2.1-2.9 7.6-2.5 3.4 1.1 4.7 6.5 0 3.6-4.7 6.5-3.4 1.1-7.6-2.5-2.1-2.9z"/>
+    <path transform="translate(88 192)" d="M0-8 2.1-2.9 7.6-2.5 3.4 1.1 4.7 6.5 0 3.6-4.7 6.5-3.4 1.1-7.6-2.5-2.1-2.9z"/>
+    <path transform="translate(180 146)" d="M0-8 2.1-2.9 7.6-2.5 3.4 1.1 4.7 6.5 0 3.6-4.7 6.5-3.4 1.1-7.6-2.5-2.1-2.9z"/>
+    <path transform="translate(166 198)" d="M0-8 2.1-2.9 7.6-2.5 3.4 1.1 4.7 6.5 0 3.6-4.7 6.5-3.4 1.1-7.6-2.5-2.1-2.9z"/>
+  </g>
+  <path d="M108 118h24v100h-24z" fill="#eaa61e"/>
+  <path d="M120 118h72v94a6 6 0 0 1 -6 6h-66z" fill="#2a1a4a" fill-opacity=".12"/>
+  <path d="M48 124h144v8H48z" fill="#2a1a4a" fill-opacity=".2"/>
+  <!-- Tapa -->
+  <rect x="38" y="90" width="164" height="34" rx="6" fill="#adf0ee"/>
+  <path d="M108 90h24v34h-24z" fill="#eaa61e"/>
+  <path d="M120 90h76a6 6 0 0 1 6 6v22a6 6 0 0 1 -6 6h-76z" fill="#2a1a4a" fill-opacity=".1"/>
+  <!-- El lazo del logo, con su anilla -->
+  <g transform="translate(52.8 40) scale(4.2)" fill="none" stroke="#ffc93c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M14 12 9 21"/>
+    <path d="M18 12l4 12"/>
+    <path d="M16 10C12 3 3 2 3 9s9 6 13 1z" fill="#d99312"/>
+    <path d="M16 10c4-7 13-8 13-1s-9 6-13 1z" fill="#d99312"/>
+    <circle cx="22.700" cy="27" r="3" stroke="#ff8fb1" stroke-width="2.500"/>
+    <circle cx="16" cy="10.500" r="3" fill="#ff8fb1" stroke="none"/>
+  </g>
+</svg>

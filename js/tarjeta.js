@@ -17,6 +17,7 @@ let avisoCopiado;
 export function iniciarTarjeta(elementoLienzo) {
   lienzo = elementoLienzo;
   elemento('tarjeta-imagen').addEventListener('load', () => mostrarImagen(true));
+  elemento('tarjeta-imagen').addEventListener('error', () => mostrarImagen(false));
   elemento('copiar-codigo').addEventListener('click', copiarCodigo);
 }
 
@@ -45,6 +46,8 @@ function aplicarTema(id, para) {
   const adorno = SIN_ANIMACIONES ? tema.adorno : tema.adornoAnimado;
   if (elemento('tarjeta-adorno').getAttribute('src') !== adorno) elemento('tarjeta-adorno').src = adorno;
 
+  elemento('tarjeta-pegatina').src = tema.pegatina;
+
   lienzo.dataset.tema = tema.id;
   lienzo.style.backgroundImage = `url("${tema.fondo}")`;
 }
@@ -66,20 +69,22 @@ function aplicarPlataforma(texto) {
   }
 }
 
-function mostrarImagen(visible) {
+// Sin imagen, o si no carga, sale la pegatina del tema. Mientras carga se deja su
+// hueco vacío, para que no salgan las dos seguidas.
+function mostrarImagen(visible, cargando = false) {
   elemento('tarjeta-imagen').hidden = !visible;
   elemento('tarjeta-ambiente').hidden = !visible;
-  elemento('hueco-dibujo').hidden = visible;
+  elemento('tarjeta-pegatina').hidden = visible;
+  elemento('tarjeta-pegatina').classList.toggle('esperando', cargando);
 }
 
-// Hasta que la imagen carga, su sitio lo ocupa el dibujo de la plataforma.
 function ponerImagen(url, nombre) {
   const imagen = elemento('tarjeta-imagen');
   imagen.alt = nombre || 'Imagen del regalo';
   if (url === urlImagen) return;
 
   urlImagen = url;
-  mostrarImagen(false);
+  mostrarImagen(false, Boolean(url));
 
   // La misma imagen, desenfocada, tiñe la parte alta de la tarjeta.
   for (const img of [imagen, elemento('tarjeta-ambiente')]) {
