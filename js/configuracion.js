@@ -1,7 +1,7 @@
 // Datos que cambian a menudo.
 // La versión del formato de los enlaces no va aquí: está en enlace.js.
 
-export const VERSION_WEB = '0.6.0';
+export const VERSION_WEB = '0.6.1';
 export const NOMBRE_VERSION = 'Estuche de Colonia';
 export const FECHA_ACTUALIZACION = '2026-12-30'; // Año-mes-día
 
@@ -47,6 +47,22 @@ export const ENLACE_LARGO = 1000;
 
 // Lo mismo, solo para la dirección de la imagen. En el enlace ocupa un tercio más.
 export const IMAGEN_LARGA = 300;
+
+// Letras que admite cada campo, al escribirlo y al abrir el enlace. Se pueden subir. Si se
+// bajan, los regalos ya enviados que pasen del nuevo tope dejarán de abrirse.
+export const TOPES = {
+  para: 40,
+  de: 40,
+  plataforma: 40, // La que se escribe a mano
+  nombre: 100,
+  codigo: 100,
+  entrega: 200,
+  mensaje: 400,
+  direccion: 1500, // La de la imagen y la de canje
+};
+
+// Saltos de línea que salen en el mensaje. Los que sobran se cambian por espacios.
+export const SALTOS_MENSAJE = 5;
 
 // Página de canje de cada plataforma, con el identificador de plataformas.js.
 // No viaja en los enlaces: si se cambia aquí, vale también para los regalos ya enviados.

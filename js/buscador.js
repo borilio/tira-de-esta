@@ -67,8 +67,8 @@ async function buscar() {
   // Mientras llegaba la respuesta se ha buscado otra cosa
   if (esta !== ultimaBusqueda) return;
 
-  if (imagenes.length) mostrar('Toca una para ponerla.', imagenes.map(crearMiniatura));
-  else mostrar('No ha salido ninguna. Prueba con el nombre en inglés o con menos palabras.');
+  if (imagenes.length) mostrar('Toca una para ponerla. Si no está, revisa cómo está escrito o prueba en inglés.', imagenes.map(crearMiniatura));
+  else mostrar('No ha salido ninguna. Asegúrate de que el nombre está bien escrito y prueba de nuevo. Si sigue sin salir, búscalo en inglés.');
 }
 
 async function pedirImagenes(texto) {
@@ -77,6 +77,7 @@ async function pedirImagenes(texto) {
     generator: 'search',
     gsrsearch: texto,
     gsrlimit: RESULTADOS,
+    gsrenablerewrites: 1, // Corrige algunas erratas
     prop: 'pageimages',
     piprop: 'thumbnail',
     pithumbsize: ANCHO,

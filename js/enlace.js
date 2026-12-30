@@ -2,6 +2,7 @@
 // Formato: #<versión>.<JSON en base64url>
 // Si cambia el formato, se sube VERSION y se añade otro lector en LECTORES
 // sin quitar los anteriores, para que los enlaces antiguos sigan funcionando.
+import { TOPES } from './configuracion.js';
 
 const VERSION = 1;
 
@@ -12,13 +13,13 @@ const LECTORES = {
 // Nombre de cada campo, su clave corta en el JSON y su longitud máxima.
 const TEXTOS = {
   tema: { clave: 't', maximo: 20 },
-  codigo: { clave: 'c', maximo: 200 },
-  entrega: { clave: 'e', maximo: 500 },
-  nombre: { clave: 'n', maximo: 100 },
-  plataforma: { clave: 'l', maximo: 60 },
-  para: { clave: 'p', maximo: 60 },
-  de: { clave: 'd', maximo: 60 },
-  mensaje: { clave: 'm', maximo: 600 },
+  codigo: { clave: 'c', maximo: TOPES.codigo },
+  entrega: { clave: 'e', maximo: TOPES.entrega },
+  nombre: { clave: 'n', maximo: TOPES.nombre },
+  plataforma: { clave: 'l', maximo: TOPES.plataforma },
+  para: { clave: 'p', maximo: TOPES.para },
+  de: { clave: 'd', maximo: TOPES.de },
+  mensaje: { clave: 'm', maximo: TOPES.mensaje },
   sinCanje: { clave: 's', maximo: 1 }, // "1" si no se quiere el botón Canjear
 };
 
@@ -27,11 +28,12 @@ const URLS = {
   canje: 'u',
 };
 
-// Devuelve la URL normalizada, o una cadena vacía si no es https.
+// Devuelve la URL normalizada, o una cadena vacía si no es https o pasa del tope. Se mide
+// ya normalizada, que es como viaja en el enlace: los acentos la alargan.
 export function limpiarUrl(texto) {
   try {
-    const url = new URL(texto);
-    return url.protocol === 'https:' ? url.href : '';
+    const { protocol, href } = new URL(texto);
+    return protocol === 'https:' && href.length <= TOPES.direccion ? href : '';
   } catch {
     return '';
   }

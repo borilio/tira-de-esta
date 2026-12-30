@@ -1,5 +1,5 @@
 import { abrirBuscador, prepararBuscador } from './buscador.js';
-import { AYUDAS, COMPARTIR, ENLACE_LARGO, ENLACES_CANJE, FECHA_ACTUALIZACION, IMAGEN_LARGA, NOMBRE_VERSION, VERSION_WEB } from './configuracion.js';
+import { AYUDAS, COMPARTIR, ENLACE_LARGO, ENLACES_CANJE, FECHA_ACTUALIZACION, IMAGEN_LARGA, NOMBRE_VERSION, TOPES, VERSION_WEB } from './configuracion.js';
 import { codificarRegalo, limpiarUrl } from './enlace.js';
 import { crearIcono } from './iconos.js';
 import { aplicarColores, buscarPlataforma, listarPlataformas, OTRA } from './plataformas.js';
@@ -10,6 +10,7 @@ import { listarTemas } from './temas.js';
 
 const ESPERA_IMAGEN = 400;
 const DURACION_AVISO = 2500;
+const CERCA_DEL_TOPE = 0.8; // Parte del tope de un campo a partir de la que se avisa
 
 // Lo que enseña la vista previa mientras falta el campo obligatorio.
 const CODIGO_EJEMPLO = 'ABCD-1234-EFGH';
@@ -40,6 +41,7 @@ export function iniciarFormulario() {
 
   crearBotones();
   crearBotonesCampo();
+  ponerTopes();
   prepararDialogos();
   prepararBuscador((url) => {
     // Sin llevar el foco al campo, que en el móvil abriría el teclado
@@ -57,6 +59,7 @@ export function iniciarFormulario() {
       temporizador = setTimeout(actualizarImagen, evento.target.value ? ESPERA_IMAGEN : 0);
     }
     medirImagen();
+    medirTopes();
     actualizarBotonesCampo();
     pintarPrevia();
   });
@@ -97,6 +100,7 @@ export function iniciarFormulario() {
   actualizarPlataforma();
   actualizarImagen();
   medirImagen();
+  medirTopes();
   actualizarBotonesCampo();
   pintarPrevia();
 }
@@ -221,6 +225,22 @@ function crearBotonesCampo() {
   }
 }
 
+// Pone a cada campo de texto su tope y, debajo, el hueco para avisar cuando queda poco.
+// La imagen ya lleva su propio contador.
+function ponerTopes() {
+  const topes = { ...TOPES, otra: TOPES.plataforma, imagen: TOPES.direccion, canje: TOPES.direccion };
+
+  for (const campo of elemento('formulario').querySelectorAll('.campo input, .campo textarea')) {
+    campo.maxLength = topes[campo.id.replace('campo-', '')];
+    if (campo.id === 'campo-imagen') continue;
+
+    const contador = document.createElement('p');
+    contador.className = 'ayuda contador tope';
+    contador.setAttribute('role', 'status');
+    campo.parentElement.after(contador);
+  }
+}
+
 // La clase del botón es también el nombre de su icono.
 function crearBotonCampo(clase, etiqueta, alPulsar) {
   const boton = document.createElement('button');
@@ -332,6 +352,17 @@ function medirImagen() {
   const largo = valor('imagen').length;
   elemento('contador-imagen').textContent = largo ? `${largo} caracteres` : '';
   elemento('aviso-imagen').hidden = largo <= IMAGEN_LARGA;
+}
+
+// Al llegar al tope de un campo, el navegador corta lo que sobra sin decir nada.
+function medirTopes() {
+  for (const contador of elemento('formulario').querySelectorAll('.tope')) {
+    const { value, maxLength } = contador.parentElement.querySelector('input, textarea');
+    let aviso = '';
+    if (value.length >= maxLength * CERCA_DEL_TOPE) aviso = `${value.length} de ${maxLength}`;
+    if (value.length >= maxLength) aviso += '. No cabe más.';
+    contador.textContent = aviso;
+  }
 }
 
 function actualizarImagen() {

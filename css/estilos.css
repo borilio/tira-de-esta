@@ -844,8 +844,12 @@ textarea {
   cursor: pointer;
 }
 
-.pie summary:hover {
-  background: rgb(255 255 255 / 8%);
+/* Solo con ratón: en el móvil se quedaría puesto al tocar, y el texto que se abre
+   debajo saldría pegado a él */
+@media (hover: hover) and (pointer: fine) {
+  .pie summary:hover {
+    background: rgb(255 255 255 / 8%);
+  }
 }
 
 /* Quita el triángulo en Safari. En los demás ya no sale, por el display. */
@@ -1206,10 +1210,6 @@ textarea {
   color: var(--oscuro);
   font-weight: 600;
   text-align: center;
-}
-
-.entrega p {
-  white-space: pre-wrap;
 }
 
 .tarjeta .ayuda {

@@ -39,6 +39,7 @@
         <li><button type="button" data-paso="5"><span class="numero" aria-hidden="true">5</span> Compartir</button></li>
       </ol>
 
+      <!-- Lo que cabe en cada campo está en TOPES, en configuracion.js -->
       <form id="formulario" novalidate autocomplete="off">
         <section id="paso-1" aria-labelledby="titulo-paso-1">
           <h2 id="titulo-paso-1" tabindex="-1">El estilo</h2>
@@ -61,17 +62,17 @@
 
           <div id="bloque-otra" class="campo" hidden>
             <label for="campo-otra">Nombre de la plataforma <span class="opcional">(opcional)</span></label>
-            <input id="campo-otra" type="text" maxlength="60" placeholder="GOG, Epic Store, Netflix...">
+            <input id="campo-otra" type="text" placeholder="GOG, Epic Store, Netflix...">
           </div>
 
           <div class="campo">
             <label for="campo-nombre">Qué regalas <span class="opcional">(opcional)</span></label>
-            <input id="campo-nombre" type="text" maxlength="100" placeholder="Nombre del juego o servicio">
+            <input id="campo-nombre" type="text" placeholder="Nombre del juego o servicio">
           </div>
 
           <div class="campo">
             <label for="campo-imagen">Enlace de la imagen <span class="opcional">(opcional)</span></label>
-            <input id="campo-imagen" type="url" maxlength="1500" placeholder="Busca o pega un enlace" aria-describedby="contador-imagen error-imagen estado-imagen">
+            <input id="campo-imagen" type="url" placeholder="Busca o pega un enlace" aria-describedby="contador-imagen error-imagen estado-imagen">
             <p id="contador-imagen" class="ayuda contador"></p>
             <p id="error-imagen" class="error"></p>
             <p id="estado-imagen" class="ayuda" role="status"></p>
@@ -109,20 +110,20 @@
 
           <div id="bloque-codigo" class="campo">
             <label for="campo-codigo">Código</label>
-            <input id="campo-codigo" type="text" maxlength="200" placeholder="Por ejemplo: ABCD-1234-EFGH" autocapitalize="off" spellcheck="false" required aria-describedby="error-codigo">
+            <input id="campo-codigo" type="text" placeholder="Por ejemplo: ABCD-1234-EFGH" autocapitalize="off" spellcheck="false" required aria-describedby="error-codigo">
             <p id="error-codigo" class="error"></p>
           </div>
 
           <div id="bloque-entrega" class="campo" hidden>
             <label for="campo-entrega">Mensaje sobre la entrega</label>
-            <textarea id="campo-entrega" rows="3" maxlength="500" required aria-describedby="ayuda-entrega error-entrega"></textarea>
+            <textarea id="campo-entrega" rows="3" required aria-describedby="ayuda-entrega error-entrega"></textarea>
             <p id="ayuda-entrega" class="ayuda">Lo verá en lugar del código. Recuerda hacer la compra en la tienda: este enlace solo es la tarjeta.</p>
             <p id="error-entrega" class="error"></p>
           </div>
 
           <div id="bloque-canje" class="campo">
             <label for="campo-canje">Enlace para canjearlo <span class="opcional">(opcional)</span></label>
-            <input id="campo-canje" type="url" maxlength="1500" placeholder="https://" aria-describedby="error-canje">
+            <input id="campo-canje" type="url" placeholder="https://" aria-describedby="error-canje">
             <p id="error-canje" class="error"></p>
           </div>
 
@@ -138,17 +139,17 @@
 
           <div class="campo">
             <label for="campo-para">Para</label>
-            <input id="campo-para" type="text" maxlength="60">
+            <input id="campo-para" type="text">
           </div>
 
           <div class="campo">
             <label for="campo-de">De parte de</label>
-            <input id="campo-de" type="text" maxlength="60">
+            <input id="campo-de" type="text">
           </div>
 
           <div class="campo">
             <label for="campo-mensaje">Mensaje</label>
-            <textarea id="campo-mensaje" rows="4" maxlength="600"></textarea>
+            <textarea id="campo-mensaje" rows="4"></textarea>
           </div>
 
           <div class="navegacion">
@@ -412,10 +413,11 @@
     </div>
   </main>
 
-  <!-- Lo abren los botones de ayuda. Sus textos están en configuracion.js -->
+  <!-- Lo abren los botones de ayuda. Sus textos están en configuracion.js. El foco va al
+       título: en el botón, una ayuda que no quepa se abriría ya bajada hasta el final -->
   <dialog id="dialogo-ayuda" class="dialogo" aria-labelledby="titulo-ayuda">
     <div>
-      <h2 id="titulo-ayuda"></h2>
+      <h2 id="titulo-ayuda" tabindex="-1" autofocus></h2>
       <p id="texto-ayuda"></p>
       <ul id="consejos-ayuda"></ul>
       <button type="button" class="boton" data-cerrar>Entendido</button>

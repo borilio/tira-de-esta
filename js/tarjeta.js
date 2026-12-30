@@ -1,4 +1,4 @@
-import { ENLACES_CANJE } from './configuracion.js';
+import { ENLACES_CANJE, SALTOS_MENSAJE } from './configuracion.js';
 import { aplicarColores, buscarPlataforma, OTRA } from './plataformas.js';
 import { buscarTema } from './temas.js';
 
@@ -23,7 +23,7 @@ export function iniciarTarjeta(elementoLienzo) {
 
 export function pintarTarjeta(regalo) {
   ponerTexto('tarjeta-nombre', regalo.nombre);
-  ponerTexto('tarjeta-mensaje', regalo.mensaje);
+  ponerTexto('tarjeta-mensaje', limitarSaltos(regalo.mensaje));
   ponerTexto('tarjeta-de', regalo.de ? `De parte de ${regalo.de}` : '');
 
   aplicarTema(regalo.tema, regalo.para);
@@ -36,6 +36,12 @@ export function pintarTarjeta(regalo) {
 function ponerTexto(id, texto) {
   elemento(id).textContent = texto;
   elemento(id).hidden = !texto;
+}
+
+// Con muchos saltos de línea, la tarjeta sería larguísima aunque tuviera pocas letras.
+function limitarSaltos(texto) {
+  let saltos = 0;
+  return texto.replace(/\n/g, () => (++saltos > SALTOS_MENSAJE ? ' ' : '\n'));
 }
 
 function aplicarTema(id, para) {
