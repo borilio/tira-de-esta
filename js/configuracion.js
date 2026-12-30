@@ -1,7 +1,7 @@
 // Datos que cambian a menudo.
 // La versión del formato de los enlaces no va aquí: está en enlace.js.
 
-export const VERSION_WEB = '0.6.1';
+export const VERSION_WEB = '0.6.2';
 export const NOMBRE_VERSION = 'Estuche de Colonia';
 export const FECHA_ACTUALIZACION = '2026-12-30'; // Año-mes-día
 

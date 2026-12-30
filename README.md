@@ -37,7 +37,8 @@ tira-de-esta/
     ├── enlace.js     convierte el regalo en enlace y al revés
     ├── formulario.js
     ├── tarjeta.js
-    ├── caja.js       caja, cinta y apertura
+    ├── caja.js       la caja de regalo
+    ├── caja/         cómo se abre y qué sale de ella
     ├── revelado.js   capa de rascar
     └── externo/      librería del QR
 ```

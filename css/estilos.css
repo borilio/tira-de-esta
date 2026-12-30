@@ -1349,7 +1349,7 @@ textarea {
    tarjeta salga por detrás de la caja. */
 
 .vista-caja {
-  --tension: 0; /* Lo estirada que está la cinta, de 0 a 1. La pone caja.js */
+  --tension: 0; /* Lo levantada que está la tapa, de 0 a 1. La pone caja.js */
   --lado: 0; /* Hacia dónde se tira: -1 es la izquierda y 1 la derecha. También de caja.js */
   --sentido: 1; /* Hacia dónde sale volando la tapa: -1 o 1 */
   --sacudida: 0; /* La fuerza de cada sacudida de la caja, de 0 a 1 */
@@ -1394,7 +1394,7 @@ textarea {
   fill: var(--claro);
 }
 
-/* Al estirar la cinta se levantan y se inclinan hacia donde se tira, apoyados en la
+/* Al tirar hacia arriba se levantan y se inclinan hacia donde se tira, apoyados en la
    esquina de ese lado. Por la rendija se escapa luz. */
 .tapa,
 .lazo {
@@ -1439,20 +1439,48 @@ textarea {
 .pista {
   fill: var(--blanco);
   font: 700 17px system-ui, sans-serif;
+  pointer-events: none;
   transition: opacity 0.2s;
 }
 
 .pista-tocar,
-.recogida .pista-tirar {
+.pista-rota,
+.recogida .pista-tirar,
+.rota .pista-tirar {
   display: none;
 }
 
-.recogida .pista-tocar {
+.recogida .pista-tocar,
+.rota .pista-rota {
   display: inline;
 }
 
-.agarrada .pista {
+/* Es un enlace para volver al principio */
+.pista-rota {
+  pointer-events: auto;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* Las chispitas solo se ven al moverse */
+.magia use {
   opacity: 0;
+}
+
+.agarrada:not(.ensenando) .pista {
+  opacity: 0;
+}
+
+/* Enseña el gesto. No estorba para coger lo que tiene debajo */
+.mano {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.ensenando .mano {
+  opacity: 0.9;
 }
 
 /* Rayos de luz detrás de la tarjeta, del color de la plataforma */
@@ -1596,8 +1624,99 @@ textarea {
     }
   }
 
+  /* El cartel de "Tira de esta" sale de golpe. Luego da dos botes y descansa */
+  .pista-tirar {
+    transform-origin: 160px 301px;
+    animation: plantarse 0.5s ease-out, lucirse 2.8s 1s ease-in-out infinite;
+  }
+
+  /* Chispitas que salen de la cinta del cartel, suben y encogen hasta desaparecer. Van
+     dentro de un grupo que las coloca, para que encojan sobre sí mismas. Sumando el turno y
+     el retraso, cada una sale en un momento y no van a oleadas. */
+  .magia {
+    animation: none;
+  }
+
+  .magia use {
+    --talla: 0.8;
+    --deriva: 2px;
+    --turno: 0s;
+    --retraso: 0s;
+    animation: subir 2.4s calc(0.5s + var(--turno) + var(--retraso)) linear infinite;
+  }
+
+  .magia g:nth-child(2n) use {
+    --talla: 0.55;
+    --deriva: -3px;
+  }
+
+  .magia g:nth-child(3n) use {
+    --talla: 0.65;
+    --deriva: 4px;
+    --retraso: 0.2s;
+  }
+
+  .magia g:nth-child(3n + 1) use {
+    --retraso: 0.4s;
+  }
+
+  .magia g:nth-child(4n + 2) use {
+    --turno: 0.6s;
+  }
+
+  .magia g:nth-child(4n + 3) use {
+    --turno: 1.2s;
+  }
+
+  .magia g:nth-child(4n) use {
+    --turno: 1.8s;
+  }
+
+  @keyframes subir {
+    from {
+      opacity: 1;
+      transform: translate(0, 0) rotate(0deg) scale(var(--talla));
+    }
+
+    /* Ya ha asomado entera. A partir de aquí encoge */
+    40% {
+      transform: translate(0, -12px) rotate(0deg) scale(var(--talla));
+    }
+
+    to {
+      opacity: 1;
+      transform: translate(var(--deriva), -30px) rotate(45deg) scale(0);
+    }
+  }
+
+  @keyframes plantarse {
+    from {
+      transform: scale(0);
+    }
+
+    60% {
+      transform: scale(1.1);
+    }
+  }
+
+  @keyframes lucirse {
+    9% {
+      transform: scale(1.07) rotate(-2.5deg);
+    }
+
+    18%,
+    36%,
+    to {
+      transform: none;
+    }
+
+    27% {
+      transform: scale(1.07) rotate(2.5deg);
+    }
+  }
+
   /* Al abrirse: destello, se deshace el lazo, vuela la tapa y, cuando la tarjeta
-     ya ha salido, cae la caja. La tarjeta la mueve caja.js. */
+     ya ha salido, cae la caja. La tarjeta la mueve caja/tarjeta.js. */
   .abierta::after {
     content: "";
     position: absolute;
@@ -1629,7 +1748,7 @@ textarea {
     transition: opacity 0.3s;
   }
 
-  /* Se calma mientras la tarjeta asoma, porque la taparía. A la vez que en caja.js */
+  /* Se calma mientras la tarjeta asoma, porque la taparía. A la vez que en caja/tarjeta.js */
   .abierta .luces {
     animation: calmar var(--espera) ease-in-out;
   }
@@ -1809,6 +1928,14 @@ textarea {
     padding-top: 3rem;
   }
 
+  .acciones {
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  }
+}
+
+/* La caja, en el centro. En pantallas anchas pero bajas se queda abajo, como en el móvil:
+   en el centro no habría sitio para tirar de la cinta hacia arriba. */
+@media (min-width: 40rem) and (min-height: 45rem) {
   .vista-caja {
     --boca: 42%;
     justify-content: center;
@@ -1824,15 +1951,17 @@ textarea {
   .caja {
     margin-bottom: 0;
   }
+}
 
-  .acciones {
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+@media (min-width: 40rem) and (max-height: 44.99rem) {
+  .vista-caja {
+    --alto-caja: min(22rem, 52vh);
   }
 }
 
 /* Si la pantalla no es muy alta, la caja va algo más abajo, para que haya sitio de
    tirar hacia arriba */
-@media (min-width: 40rem) and (max-height: 66rem) {
+@media (min-width: 40rem) and (min-height: 45rem) and (max-height: 66rem) {
   .vista-caja {
     --boca: 47%;
     padding-top: calc(18vh - 3.5rem);

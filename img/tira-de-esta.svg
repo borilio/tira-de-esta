@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-178 -36 356 78">
+  <!-- "Tira de esta", el nombre de la web, en una cinta de colores. Las letras van dibujadas,
+       para que salgan igual en todos los móviles -->
+  <g stroke="#17121f" stroke-width="2.5" stroke-linejoin="round">
+    <!-- Puntas de la cinta y su doblez -->
+    <path d="M-120-1H-174L-163 19-174 39H-120zM120-1H174L163 19 174 39H120z" fill="#eaa61e"/>
+    <path d="M-146 31L-120 39V28zM146 31L120 39V28z" fill="#8a5a00"/>
+  </g>
+  <!-- Cinta: tres franjas y contorno -->
+  <path d="M-146-18.5Q0-31.5 146-18.5V30.5Q0 17.5-146 30.5z" fill="#ff4f8b"/>
+  <path d="M-146-18.5Q0-31.5 146-18.5V-7.5Q0-20.5-146-7.5z" fill="#ffc93c"/>
+  <path d="M-146 19.5Q0 6.5 146 19.5V30.5Q0 17.5-146 30.5z" fill="#29c5c0"/>
+  <path d="M-146-18.5Q0-31.5 146-18.5V30.5Q0 17.5-146 30.5z" fill="none" stroke="#17121f" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Letras: sombra, contorno y relleno -->
+  <g transform="translate(0 13)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#17121f" stroke-width="12" transform="translate(0 3)">
+        <path transform="translate(-118.9 4.9) rotate(-6.1) translate(-10.5 0)" d="M0-31H21M10.5-31V-3"/>
+        <path transform="translate(-98.3 3.3) rotate(-2.9) translate(0 0)" d="M0-20V-3M0-31h.01"/>
+        <path transform="translate(-83.2 2.4) rotate(-4.7) translate(-5 0)" d="M0-20V-3M0-11C0-17 4-20.5 10-19.5"/>
+        <path transform="translate(-59.1 1.2) rotate(-1.3) translate(-9 0)" d="M18-11.5A9 8.5 0 1 1 0-11.5A9 8.5 0 1 1 18-11.5M18-20V-3"/>
+        <path transform="translate(-20 0.1) rotate(-2) translate(-9 0)" d="M18-11.5A9 8.5 0 1 1 0-11.5A9 8.5 0 1 1 18-11.5M18-32V-3"/>
+        <path transform="translate(8.1 0) rotate(1.5) translate(-9 0)" d="M1-11.5H18A9 8.5 0 1 0 15-5"/>
+        <path transform="translate(47.2 0.8) rotate(0.8) translate(-9 0)" d="M1-11.5H18A9 8.5 0 1 0 15-5"/>
+        <path transform="translate(72.8 1.8) rotate(4.2) translate(-6.5 0)" d="M12.5-17C10-20.5 1-21.5 1-16.5C1-11 13-13 13-7C13-1.5 3-1.5 0-6"/>
+        <path transform="translate(95.3 3.1) rotate(2.8) translate(-6 0)" d="M5-29V-9C5-4 8-2.5 12-3.5M-1-20H11"/>
+        <path transform="translate(120.4 5) rotate(6.2) translate(-9 0)" d="M18-11.5A9 8.5 0 1 1 0-11.5A9 8.5 0 1 1 18-11.5M18-20V-3"/>
+    </g>
+    <g stroke="#17121f" stroke-width="12">
+        <path transform="translate(-118.9 4.9) rotate(-6.1) translate(-10.5 0)" d="M0-31H21M10.5-31V-3"/>
+        <path transform="translate(-98.3 3.3) rotate(-2.9) translate(0 0)" d="M0-20V-3M0-31h.01"/>
+        <path transform="translate(-83.2 2.4) rotate(-4.7) translate(-5 0)" d="M0-20V-3M0-11C0-17 4-20.5 10-19.5"/>
+        <path transform="translate(-59.1 1.2) rotate(-1.3) translate(-9 0)" d="M18-11.5A9 8.5 0 1 1 0-11.5A9 8.5 0 1 1 18-11.5M18-20V-3"/>
+        <path transform="translate(-20 0.1) rotate(-2) translate(-9 0)" d="M18-11.5A9 8.5 0 1 1 0-11.5A9 8.5 0 1 1 18-11.5M18-32V-3"/>
+        <path transform="translate(8.1 0) rotate(1.5) translate(-9 0)" d="M1-11.5H18A9 8.5 0 1 0 15-5"/>
+        <path transform="translate(47.2 0.8) rotate(0.8) translate(-9 0)" d="M1-11.5H18A9 8.5 0 1 0 15-5"/>
+        <path transform="translate(72.8 1.8) rotate(4.2) translate(-6.5 0)" d="M12.5-17C10-20.5 1-21.5 1-16.5C1-11 13-13 13-7C13-1.5 3-1.5 0-6"/>
+        <path transform="translate(95.3 3.1) rotate(2.8) translate(-6 0)" d="M5-29V-9C5-4 8-2.5 12-3.5M-1-20H11"/>
+        <path transform="translate(120.4 5) rotate(6.2) translate(-9 0)" d="M18-11.5A9 8.5 0 1 1 0-11.5A9 8.5 0 1 1 18-11.5M18-20V-3"/>
+    </g>
+    <g stroke="#fff" stroke-width="6.5">
+        <path transform="translate(-118.9 4.9) rotate(-6.1) translate(-10.5 0)" d="M0-31H21M10.5-31V-3"/>
+        <path transform="translate(-98.3 3.3) rotate(-2.9) translate(0 0)" d="M0-20V-3M0-31h.01"/>
+        <path transform="translate(-83.2 2.4) rotate(-4.7) translate(-5 0)" d="M0-20V-3M0-11C0-17 4-20.5 10-19.5"/>
+        <path transform="translate(-59.1 1.2) rotate(-1.3) translate(-9 0)" d="M18-11.5A9 8.5 0 1 1 0-11.5A9 8.5 0 1 1 18-11.5M18-20V-3"/>
+        <path transform="translate(-20 0.1) rotate(-2) translate(-9 0)" d="M18-11.5A9 8.5 0 1 1 0-11.5A9 8.5 0 1 1 18-11.5M18-32V-3"/>
+        <path transform="translate(8.1 0) rotate(1.5) translate(-9 0)" d="M1-11.5H18A9 8.5 0 1 0 15-5"/>
+        <path transform="translate(47.2 0.8) rotate(0.8) translate(-9 0)" d="M1-11.5H18A9 8.5 0 1 0 15-5"/>
+        <path transform="translate(72.8 1.8) rotate(4.2) translate(-6.5 0)" d="M12.5-17C10-20.5 1-21.5 1-16.5C1-11 13-13 13-7C13-1.5 3-1.5 0-6"/>
+        <path transform="translate(95.3 3.1) rotate(2.8) translate(-6 0)" d="M5-29V-9C5-4 8-2.5 12-3.5M-1-20H11"/>
+        <path transform="translate(120.4 5) rotate(6.2) translate(-9 0)" d="M18-11.5A9 8.5 0 1 1 0-11.5A9 8.5 0 1 1 18-11.5M18-20V-3"/>
+    </g>
+  </g>
+  <!-- Brillos -->
+  <path d="M-150-34C-149-27-147-25-140-24C-147-23-149-21-150-14C-151-21-153-23-160-24C-153-25-151-27-150-34zM156-35C157-28 159-26 166-25C159-24 157-22 156-15C155-22 153-24 146-25C153-26 155-28 156-35z" fill="#fff3b0"/>
+</svg>
