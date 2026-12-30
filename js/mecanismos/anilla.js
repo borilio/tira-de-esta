@@ -1,23 +1,27 @@
-// Paso para abrir la caja: de su lazo cuelga una cinta con una anilla, que se mueve como
-// una cuerda. Hay que tirar de ella hacia arriba hasta que se abra. Si se tira hacia
-// abajo, la cinta se rompe y sale otra. El dibujo está en index.html.
-import { crearMano } from './mano.js';
+// Mecanismo de la anilla, de un solo paso: del lazo de la caja cuelga una cinta con una
+// anilla, que se mueve como una cuerda. Hay que tirar de ella hacia arriba hasta que se
+// abra. Si se tira hacia abajo, la cinta se rompe y sale otra.
+import { leerGuion } from '../caja/guion.js';
 
 // Medidas en las unidades del dibujo
 const NUDO = { x: 160, y: 86 }; // De donde cuelga la cinta
 const RADIO_ANILLA = 16;
 const GROSOR = 8; // De la cinta
-const GROSOR_MINIMO = 3; // Justo antes de romperse
+const GROSOR_MINIMO = 2.5; // Justo antes de romperse
+const TIEMBLA = 3.5; // Lo que se mueve a los lados cuando está más tirante
 
-// Iguales en todas las pantallas. Por encima del lazo tienen que caber los dos: si se
-// alargan, hay que mirar en estilos.css el sitio que queda en las pantallas bajas.
-const REPOSO = 90; // Lo que mide la cinta sin estirar
-const TIRON = 85; // Cuánto hay que tirar para que se abra la caja o se rompa la cinta
+// Lo que mide la cinta sin estirar, y cuánto hay que tirar de ella hacia cada lado: hacia
+// arriba, para levantar la tapa, y hacia abajo, para que se rompa. Lo que cede es lo que
+// sigue al dedo al estirarla: con 1, del todo. Son iguales en todas las pantallas. Por
+// encima del lazo tiene que caber todo: si se alarga, hay que mirar en estilos.css el
+// sitio que queda en las pantallas bajas.
+const REPOSO = 90;
+const ARRIBA = { tiron: 85, cede: 0.45 };
+const ABAJO = { tiron: 130, cede: 0.85 };
 const TOPE = 1.5; // Lo más que se puede tirar, contado en tirones. Así, de lado no pasa nada
-const CEDE = 0.45; // Cuánto sigue al dedo al estirarla: con 1, del todo
 
-// Al romperse la cinta, en milisegundos
-const GOLPE_ROTURA = 80; // Lo que vibra el móvil
+// Después de romperse, en milisegundos
+const RESBALA = 400; // Lo que se queda en el dedo, si no se suelta antes
 const PAUSA_ROTURA = 1500; // Lo que tarda en salir otra, como poco. Mientras, pone que se vuelva a intentar
 
 // La cuerda
@@ -28,9 +32,9 @@ const ROCE = 0.9925; // Velocidad que conserva en cada paso
 const PESO_ANILLA = 4; // Respecto a cada punto de la cinta
 const REPASOS = 20; // Con pocos, la cinta parece de goma
 
-// Lo que hace "No puedo, hazlo por mí": cuándo (milisegundos), hacia dónde (grados
+// Lo que hace "Hazlo por mí": cuándo (milisegundos), hacia dónde (grados
 // desde arriba, negativos a la izquierda) y cuánto estira (con 1 se abre). Sube la
-// anilla, la lleva de un lado a otro, afloja y da el tirón.
+// anilla, la lleva de un lado a otro, afloja, da el tirón y aguanta hasta que se abre.
 const GUION = [
   { momento: 0, grados: -180, estira: 0 },
   { momento: 1000, grados: -30, estira: 0.5 },
@@ -38,6 +42,9 @@ const GUION = [
   { momento: 2300, grados: -28, estira: 0.75 },
   { momento: 2850, grados: 12, estira: 0.35 },
   { momento: 3150, grados: 8, estira: 1.4 },
+  { momento: 3700, grados: -9, estira: 1.4 },
+  { momento: 4250, grados: 9, estira: 1.4 },
+  { momento: 4800, grados: -9, estira: 1.4 },
 ];
 
 // Lo que hace la mano que enseña el gesto: cuánto sube la anilla (con 1, hasta que la
@@ -50,98 +57,58 @@ const ENSAYO = [
   { momento: 1400, sube: 1, estira: 0.5, gira: 15 },
   { momento: 1700, sube: 1, estira: 0.25, gira: 9 },
   { momento: 2000, sube: 1, estira: 0.55, gira: 17 },
-  { momento: 2400, sube: 1, estira: 0.55, gira: 17 },
+  { momento: 2900, sube: 1, estira: 0.55, gira: 17 },
 ];
 const TEMBLOR = 2.5; // Grados que tiembla, según lo que estira
-const CAIDA = 1000; // Milisegundos desde que cae la cinta hasta que sale la mano
 
 const SIN_ANIMACIONES = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const elemento = (id) => document.getElementById(id);
 
 // Lo que recibe y devuelve un paso está explicado en caja.js.
-export function tirarDeLaAnilla({ escena, dibujo, enElDibujo, forzar }, alTerminar) {
+export function tirarDeLaAnilla({ dibujo, enElDibujo, enUso, forzar, fallar, reiniciar, completar }) {
   const anilla = elemento('anilla');
   let puntos;
   let nudo; // El primer punto
   let punta; // El último, donde va la anilla
   let largo;
-  let recogida;
+  let recogida; // Hasta que se toca la caja
   let suelta; // Ya no está unida al lazo: se ha abierto la caja o se ha roto
-  let rota; // Cuándo se ha roto, o 0
-  let fuerza = 0; // Del tirón. Con 1 se abre la caja y con -1 se rompe la cinta
+  let rota = 0; // Cuándo se ha roto, o 0
+  let fuerza = 0; // Del tirón. Con 1 es toda, hacia arriba, y con -1 se rompe la cinta
   let dedo = null; // Dónde se está sujetando la anilla
   let desvio; // Del dedo al centro de la anilla, para que no dé un salto al cogerla
-  let sola = false; // Con "No puedo, hazlo por mí"
+  let sola = false; // Con "Hazlo por mí"
   let ultimaX = 0;
   let ultimoFotograma = performance.now();
   let pendiente = 0;
   let desde; // De donde coge la anilla la mano que enseña el gesto
 
-  const mano = crearMano(escena, {
-    sitio: () => punta,
-    coger() {
-      desde = { x: punta.x, y: punta.y };
-      agarrar(desde);
-    },
-    mover(tiempo) {
-      const { sube, estira, gira } = leerGuion(ENSAYO, tiempo);
-      dedo = {
-        x: desde.x + (NUDO.x - desde.x) * sube,
-        y: desde.y + (NUDO.y - REPOSO - desde.y) * sube - estira * TIRON,
-      };
-      if (tiempo >= ENSAYO.at(-1).momento) return null;
-      return gira + Math.sin(tiempo / 20) * TEMBLOR * estira;
-    },
-    soltar: soltarAnilla,
-  });
-
-  ponerCinta();
   requestAnimationFrame(fotograma);
-
-  // Una cinta entera: la primera, y otra cada vez que se rompe.
-  function ponerCinta() {
-    recogida = !SIN_ANIMACIONES;
-    suelta = false;
-    rota = 0;
-    puntos = crearPuntos(recogida);
-    nudo = puntos[0];
-    punta = puntos.at(-1);
-    largo = REPOSO;
-    escena.classList.toggle('recogida', recogida);
-    escena.classList.remove('rota');
-  }
-
-  // Después de romperse, vuelta a empezar.
-  function reponer() {
-    ponerCinta();
-    if (!SIN_ANIMACIONES) anilla.animate({ opacity: [0, 1] }, 200);
-  }
 
   // La cuerda avanza a pasos fijos, para que vaya igual en cualquier pantalla.
   function fotograma(ahora) {
-    if (!escena.isConnected) return;
+    if (!anilla.isConnected) return;
     pendiente = recogida ? 0 : Math.min(pendiente + ahora - ultimoFotograma, PASO * 8);
     ultimoFotograma = ahora;
     if (!suelta) seguirTapa();
     for (; pendiente >= PASO; pendiente -= PASO) darPaso(ahora);
-    if (rota && ahora - rota >= PAUSA_ROTURA) {
-      if (dedo) soltarAnilla(); // Aunque no se levante el dedo, para no quedarse esperando
-      if (haCaido()) reponer();
-    }
+    if (rota && dedo && ahora - rota >= RESBALA) soltar();
+    if (rota && ahora - rota >= PAUSA_ROTURA && haCaido()) reiniciar();
 
     const dx = punta.x - nudo.x;
     const distancia = Math.hypot(dx, punta.y - nudo.y) || 1;
     const lado = Math.min(Math.max((1.6 * dx) / distancia, -1), 1);
 
-    const trazo = trazar(puntos);
+    const onda = SIN_ANIMACIONES ? 0 : TIEMBLA * Math.abs(fuerza) * Math.sin(ahora / 11);
+    const trazo = trazar(puntos, onda);
     const grosor = GROSOR + (GROSOR - GROSOR_MINIMO) * Math.min(fuerza, 0);
     for (const id of ['cinta', 'sombra-cinta']) {
       elemento(id).setAttribute('d', trazo);
       elemento(id).setAttribute('stroke-width', grosor);
     }
     anilla.setAttribute('transform', `translate(${punta.x} ${punta.y})`);
-    forzar(Math.max(fuerza, 0), lado);
+    if (forzar(fuerza, lado)) desprender();
     requestAnimationFrame(fotograma);
   }
 
@@ -160,25 +127,16 @@ export function tirarDeLaAnilla({ escena, dibujo, enElDibujo, forzar }, alTermin
     ajustar(puntos, largo);
 
     fuerza = medirFuerza();
-    if (!dedo || suelta) return;
-    if (fuerza >= 1) terminar();
-    if (fuerza <= -1) romper();
+    if (dedo && !suelta && fuerza <= -1) romper();
   }
 
   // Solo cuenta lo que se tira hacia arriba o hacia abajo.
   function medirFuerza() {
     if (rota) return 0;
     const distancia = Math.hypot(punta.x - nudo.x, punta.y - nudo.y) || 1;
-    const sentido = (nudo.y - punta.y) / distancia; // De 1, hacia arriba, a -1, hacia abajo
-    return Math.min(Math.max(((largo - REPOSO) / (TIRON * CEDE)) * sentido, -1), 1);
-  }
-
-  // La cinta empieza recogida y cae al tocar la caja. Ese toque además hace falta:
-  // Chrome no deja vibrar al móvil hasta que se ha levantado el dedo una vez.
-  function desplegar() {
-    recogida = false;
-    escena.classList.remove('recogida');
-    mano.esperar(CAIDA);
+    const sentido = (nudo.y - punta.y) / distancia;
+    const { tiron, cede } = aguante(sentido);
+    return Math.min(Math.max(((largo - REPOSO) / (tiron * cede)) * sentido, -1), 1);
   }
 
   // La anilla va con el dedo hasta que la cinta está tirante. A partir de ahí cuesta.
@@ -187,7 +145,8 @@ export function tirarDeLaAnilla({ escena, dibujo, enElDibujo, forzar }, alTermin
     const dy = dedo.y - nudo.y;
     const distancia = Math.hypot(dx, dy) || 1;
     const sobra = suelta ? 0 : Math.max(distancia - REPOSO, 0);
-    const estirada = Math.min(sobra, TOPE * TIRON) * CEDE;
+    const { tiron, cede } = aguante(-dy / distancia);
+    const estirada = Math.min(sobra, TOPE * tiron) * cede;
     const parte = (distancia - sobra + estirada) / distancia;
     punta.x = nudo.x + dx * parte;
     punta.y = nudo.y + dy * parte;
@@ -197,20 +156,18 @@ export function tirarDeLaAnilla({ escena, dibujo, enElDibujo, forzar }, alTermin
   function agarrar(sitio) {
     dedo = sitio;
     punta.ligereza = 0;
-    escena.classList.add('agarrada');
   }
 
-  function soltarAnilla() {
+  function soltar() {
     dedo = null;
     punta.ligereza = 1 / PESO_ANILLA;
-    escena.classList.remove('agarrada');
   }
 
-  // La cinta se suelta de la caja y se queda en el dedo
-  function terminar() {
+  // La tapa ya está arriba: la cinta se suelta de la caja y se queda en el dedo
+  function desprender() {
     suelta = true;
     nudo.ligereza = 1;
-    alTerminar();
+    completar();
   }
 
   // Se parte junto al lazo y se queda en el dedo. Al soltarla cae, y sale otra.
@@ -218,9 +175,7 @@ export function tirarDeLaAnilla({ escena, dibujo, enElDibujo, forzar }, alTermin
     rota = performance.now();
     suelta = true;
     nudo.ligereza = 1;
-    navigator.vibrate?.(GOLPE_ROTURA);
-    escena.classList.remove('agarrada'); // Para que se lea ya el aviso, aunque no se suelte
-    escena.classList.add('rota');
+    fallar();
   }
 
   // Cuando ya no se ve nada de la cinta rota.
@@ -238,13 +193,13 @@ export function tirarDeLaAnilla({ escena, dibujo, enElDibujo, forzar }, alTermin
 
     const guiar = (ahora) => {
       if (suelta) {
-        soltarAnilla();
+        soltar();
         return;
       }
       const tiempo = Math.max(ahora - inicio, 0);
       const { grados, estira } = leerGuion(GUION, tiempo);
       const angulo = (grados * Math.PI) / 180;
-      const distancia = REPOSO + estira * TIRON;
+      const distancia = REPOSO + estira * ARRIBA.tiron;
       const parte = Math.min(tiempo / 500, 1);
       dedo = {
         x: x + (NUDO.x + Math.sin(angulo) * distancia - x) * parte,
@@ -255,14 +210,10 @@ export function tirarDeLaAnilla({ escena, dibujo, enElDibujo, forzar }, alTermin
     requestAnimationFrame(guiar);
   }
 
-  escena.addEventListener('pointerup', () => {
-    if (recogida) desplegar();
-  });
-
   anilla.addEventListener('pointerdown', (evento) => {
     if (recogida || suelta || sola || !evento.isPrimary || evento.button !== 0) return;
     evento.preventDefault();
-    mano.quitar();
+    enUso(true);
     anilla.setPointerCapture(evento.pointerId);
     const { x, y } = enElDibujo(evento);
     desvio = { x: punta.x - x, y: punta.y - y };
@@ -277,12 +228,8 @@ export function tirarDeLaAnilla({ escena, dibujo, enElDibujo, forzar }, alTermin
 
   anilla.addEventListener('lostpointercapture', () => {
     if (!dedo) return; // Ya se había soltado
-    soltarAnilla();
-    if (!suelta && !sola) mano.esperar();
-  });
-
-  elemento('reintentar').addEventListener('click', () => {
-    if (rota) reponer();
+    soltar();
+    enUso(false);
   });
 
   // Si se pasa por encima sin cogerla, la cinta se aparta un poco
@@ -297,26 +244,56 @@ export function tirarDeLaAnilla({ escena, dibujo, enElDibujo, forzar }, alTermin
   });
 
   return {
+    // Una cinta entera: la primera, y otra cada vez que se rompe
+    preparar(guardada) {
+      if (rota && guardada) anilla.animate({ opacity: [0, 1] }, 200);
+      recogida = guardada;
+      suelta = false;
+      rota = 0;
+      puntos = crearPuntos(recogida);
+      nudo = puntos[0];
+      punta = puntos.at(-1);
+      largo = REPOSO;
+    },
+
+    // Cae y se queda colgando
+    desplegar() {
+      recogida = false;
+    },
+
     hazloSolo() {
       sola = true;
-      if (rota) ponerCinta();
-      desplegar();
-      mano.quitar();
-      if (SIN_ANIMACIONES) terminar();
-      else tirarSola();
+      tirarSola();
+    },
+
+    gesto: {
+      sitio: () => punta,
+      coger() {
+        desde = { x: punta.x, y: punta.y };
+        agarrar(desde);
+      },
+      mover(tiempo) {
+        const { sube, estira, gira } = leerGuion(ENSAYO, tiempo);
+        dedo = {
+          x: desde.x + (NUDO.x - desde.x) * sube,
+          y: desde.y + (NUDO.y - REPOSO - desde.y) * sube - estira * ARRIBA.tiron,
+        };
+        if (tiempo >= ENSAYO.at(-1).momento) return null;
+        return gira + Math.sin(tiempo / 20) * TEMBLOR * estira;
+      },
+      soltar,
     },
   };
 }
 
-// Cómo va un guion en un momento, con arranques y paradas suaves.
-function leerGuion(guion, tiempo) {
-  const siguiente = guion.findIndex(({ momento }) => momento > tiempo);
-  if (siguiente === -1) return guion.at(-1);
-  const a = guion[siguiente - 1];
-  const b = guion[siguiente];
-  const parte = (tiempo - a.momento) / (b.momento - a.momento);
-  const suave = parte ** 2 * (3 - 2 * parte);
-  return Object.fromEntries(Object.keys(a).map((dato) => [dato, a[dato] + (b[dato] - a[dato]) * suave]));
+// Lo que aguanta la cinta según el sentido en que se tira: de 1, hacia arriba, a -1, hacia
+// abajo. Hacia los lados, como hacia arriba.
+function aguante(sentido) {
+  const abajo = Math.max(-sentido, 0);
+  return {
+    tiron: ARRIBA.tiron + (ABAJO.tiron - ARRIBA.tiron) * abajo,
+    cede: ARRIBA.cede + (ABAJO.cede - ARRIBA.cede) * abajo,
+  };
 }
 
 // La cinta es una fila de puntos unidos. La ligereza es lo que se deja mover cada
@@ -366,8 +343,18 @@ function ajustar(puntos, largo) {
   }
 }
 
-// Curva que pasa entre los puntos. Acaba en el borde de la anilla, no en su centro.
-function trazar(puntos) {
+// Curva que pasa entre los puntos. Acaba en el borde de la anilla, no en su centro. La onda
+// es lo que se aparta por el medio al temblar, como una cuerda de guitarra.
+function trazar(sinTemblar, onda) {
+  const ultimo = sinTemblar.length - 1;
+  const dx = sinTemblar[ultimo].x - sinTemblar[0].x;
+  const dy = sinTemblar[ultimo].y - sinTemblar[0].y;
+  const distancia = Math.hypot(dx, dy) || 1;
+  const puntos = sinTemblar.map(({ x, y }, i) => {
+    const aparta = (onda * Math.sin((Math.PI * i) / ultimo)) / distancia;
+    return { x: x - dy * aparta, y: y + dx * aparta };
+  });
+
   const [previo, punta] = puntos.slice(-2);
   const resto = 1 - RADIO_ANILLA / (Math.hypot(punta.x - previo.x, punta.y - previo.y) || 1);
   const fin = { x: previo.x + (punta.x - previo.x) * resto, y: previo.y + (punta.y - previo.y) * resto };

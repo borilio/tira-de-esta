@@ -1,14 +1,25 @@
-// Lo que sale de la caja al abrirse: la tarjeta. Asoma un momento, sale y crece.
+// El último paso de cualquier mecanismo: sacar la tarjeta de la caja, que ya está abierta.
+// Lo hace la caja sola. La tarjeta asoma un momento, sale y crece.
 
-export const ESPERA = 1500; // Milisegundos con la caja abierta antes de que salga la tarjeta. Mientras, asoma
+export const ESPERA = 2800; // Milisegundos con la caja abierta antes de que salga la tarjeta. Mientras, asoma
 const ASOMO = 0.3; // Trozo de tarjeta que se ve al asomar, respecto al alto de la caja
 const DURACION_SALIDA = 2800; // De la tarjeta, desde la caja hasta su sitio
 
 const elemento = (id) => document.getElementById(id);
 
+// Lo que recibe y devuelve un paso está explicado en caja.js.
+export function sacarLaTarjeta({ completar }) {
+  return {
+    hazloSolo() {
+      animarSalida().onfinish = completar;
+    },
+  };
+}
+
 // La tarjeta sube por detrás de la caja, flota en el centro con la luz detrás y
 // crece hasta su sitio. En el móvil, a su tamaño taparía la luz.
-export function sacarTarjeta(caja) {
+function animarSalida() {
+  const caja = elemento('caja-cuerpo').getBoundingClientRect();
   const tarjeta = elemento('tarjeta');
   const sitio = tarjeta.getBoundingClientRect();
   const centro = caja.left + caja.width / 2;
@@ -36,14 +47,19 @@ export function sacarTarjeta(caja) {
     { transform: 'none' },
   ], { duration: DURACION_SALIDA, delay: ESPERA, fill: 'backwards' });
 
-  // Antes, cuando ya ha pasado la tapa, asoma, mira a los lados y se vuelve a esconder.
-  // Va después de la otra animación para mandar sobre ella mientras dura.
+  // Antes, cuando ya ha pasado la tapa, asoma, mira a un lado, al otro, otra vez al primero
+  // y se vuelve a esconder. Va después de la otra animación para mandar sobre ella mientras
+  // dura. Los momentos van a la vez que "calmar", en estilos.css.
   tarjeta.animate([
     { transform: `${escondida} rotate(0deg)` },
-    { transform: `${escondida} rotate(0deg)`, offset: 0.5, easing: 'ease-out' },
-    { transform: `${asomando} rotate(-4deg)`, offset: 0.63, easing: 'ease-in-out' },
-    { transform: `${asomando} rotate(4deg)`, offset: 0.8, easing: 'ease-in' },
-    { transform: `${escondida} rotate(0deg)`, offset: 0.93 },
+    { transform: `${escondida} rotate(0deg)`, offset: 0.27, easing: 'ease-out' },
+    { transform: `${asomando} rotate(-5deg)`, offset: 0.35 },
+    { transform: `${asomando} rotate(-5deg)`, offset: 0.44, easing: 'ease-in-out' },
+    { transform: `${asomando} rotate(5deg)`, offset: 0.55 },
+    { transform: `${asomando} rotate(5deg)`, offset: 0.65, easing: 'ease-in-out' },
+    { transform: `${asomando} rotate(-4deg)`, offset: 0.76 },
+    { transform: `${asomando} rotate(-4deg)`, offset: 0.84, easing: 'ease-in' },
+    { transform: `${escondida} rotate(0deg)`, offset: 0.92 },
     { transform: `${escondida} rotate(0deg)` },
   ], { duration: ESPERA });
 

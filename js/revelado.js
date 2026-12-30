@@ -5,7 +5,7 @@ import { soltar } from './particulas.js';
 
 const CODIGO_LIMPIO = 0.9; // Parte de las letras que tiene que verse para descubrir un código
 const SUFICIENTE = 0.65; // Parte rascada de la capa para descubrir un mensaje de entrega
-const DURACION_SOLA = 3000; // Lo que tarda en rascar "No puedo, hazlo por mí"
+const DURACION_SOLA = 3000; // Lo que tarda en rascar "Hazlo por mí"
 const DURACION_VIAJE = 300; // Lo que tarda antes la moneda en ir al principio
 const CELDA = 4; // Tamaño de los cuadros con los que se mide lo rascado
 const GROSOR_CERDA = 5;

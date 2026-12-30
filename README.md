@@ -38,7 +38,8 @@ tira-de-esta/
     ├── formulario.js
     ├── tarjeta.js
     ├── caja.js       la caja de regalo
-    ├── caja/         cómo se abre y qué sale de ella
+    ├── caja/         la mano que ayuda y la tarjeta al salir
+    ├── mecanismos/   formas de abrir la caja
     ├── revelado.js   capa de rascar
     └── externo/      librería del QR
 ```

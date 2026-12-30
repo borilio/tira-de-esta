@@ -1280,9 +1280,10 @@ textarea {
   min-height: 6.5rem;
 }
 
-/* "No puedo, hazlo por mí", al tirar de la cinta y al rascar. Sin aspecto de botón,
-   para que se pruebe antes a mano. */
+/* "Hazlo por mí", en la caja y al rascar. Sin aspecto de botón, para que se pruebe antes
+   a mano. */
 .por-mi {
+  --opacidad: 0.8;
   display: block;
   min-height: 3rem;
   margin: 0 auto;
@@ -1294,7 +1295,7 @@ textarea {
   font-size: 0.875rem;
   text-decoration: underline;
   text-underline-offset: 0.2em;
-  opacity: 0.8;
+  opacity: var(--opacidad);
   cursor: pointer;
 }
 
@@ -1363,7 +1364,7 @@ textarea {
   flex-direction: column;
   align-items: center;
   gap: 1rem;
-  padding: 10vh 1rem 1.25rem;
+  padding: 10vh 1rem 3.75rem; /* Lo de abajo es lo alta que queda la caja en el móvil */
   overflow: hidden;
   color: var(--blanco);
   text-align: center;
@@ -1375,6 +1376,15 @@ textarea {
    de la cinta hacia arriba */
 .vista-caja h1 {
   margin-bottom: auto;
+}
+
+/* En la esquina y más transparente, para no quitarle protagonismo al cartel. Por debajo
+   de 0.5 cuesta leerlo. */
+.vista-caja .por-mi {
+  --opacidad: 0.6;
+  position: absolute;
+  top: 0.25rem;
+  right: 0;
 }
 
 .abierta {
@@ -1423,16 +1433,17 @@ textarea {
   stop-opacity: 0;
 }
 
-.anilla {
+/* Lo que se agarra para abrir la caja */
+.asa {
   cursor: grab;
 }
 
-.anilla:active {
+.asa:active {
   cursor: grabbing;
 }
 
-.recogida .caja,
-.recogida .anilla {
+.sin-tocar .caja,
+.sin-tocar .asa {
   cursor: pointer;
 }
 
@@ -1444,19 +1455,19 @@ textarea {
 }
 
 .pista-tocar,
-.pista-rota,
-.recogida .pista-tirar,
-.rota .pista-tirar {
+.pista-fallo,
+.sin-tocar .pista-tirar,
+.fallo .pista-tirar {
   display: none;
 }
 
-.recogida .pista-tocar,
-.rota .pista-rota {
+.sin-tocar .pista-tocar,
+.fallo .pista-fallo {
   display: inline;
 }
 
 /* Es un enlace para volver al principio */
-.pista-rota {
+.pista-fallo {
   pointer-events: auto;
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -1468,7 +1479,7 @@ textarea {
   opacity: 0;
 }
 
-.agarrada:not(.ensenando) .pista {
+.en-uso .pista {
   opacity: 0;
 }
 
@@ -1598,7 +1609,7 @@ textarea {
     }
   }
 
-  /* La caja tiembla cuanto más se estira la cinta. Cada vuelta es una sacudida, y
+  /* La caja tiembla cuanto más se fuerza la tapa. Cada vuelta es una sacudida, y
      caja.js le pone la fuerza. */
   .temblor {
     animation: temblar 0.11s linear infinite;
@@ -1755,13 +1766,13 @@ textarea {
 
   @keyframes calmar {
     0%,
-    45%,
+    25%,
     100% {
       opacity: 1;
     }
 
-    60%,
-    85% {
+    33%,
+    86% {
       opacity: 0.25;
     }
   }
@@ -1939,12 +1950,7 @@ textarea {
   .vista-caja {
     --boca: 42%;
     justify-content: center;
-    padding: 1rem 1rem 5rem; /* Abajo queda sitio para "No puedo, hazlo por mí" */
-  }
-
-  .vista-caja .por-mi {
-    position: absolute;
-    bottom: 1.25rem;
+    padding: 1rem 1rem 5rem;
   }
 
   .vista-caja h1,

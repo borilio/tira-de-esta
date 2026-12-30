@@ -306,7 +306,8 @@
         </g>
       </g>
 
-      <g fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Cada pieza con data-mecanismo es de una forma de abrir la caja. Las demás son de la caja -->
+      <g data-mecanismo="anilla" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
         <path id="sombra-cinta" transform="translate(4 5)" stroke="#000" stroke-opacity=".28"/>
         <path id="cinta" stroke="#ffc93c"/>
       </g>
@@ -323,14 +324,14 @@
         </g>
       </g>
 
-      <!-- Mientras la cinta está recogida -->
+      <!-- Al principio -->
       <text class="pista pista-tocar" x="160" y="294" text-anchor="middle">Toca la caja</text>
-      <!-- Cuando se rompe. Al tocarlo se vuelve al principio. El recuadro no se ve: es para acertar con el dedo -->
-      <g id="reintentar" class="pista pista-rota">
+      <!-- Al fallar. Tocándolo se vuelve al principio. El recuadro no se ve: es para acertar con el dedo -->
+      <g id="reintentar" class="pista pista-fallo">
         <rect x="50" y="264" width="220" height="50" fill="transparent"/>
         <text x="160" y="294" text-anchor="middle">Vuelve a intentarlo</text>
       </g>
-      <!-- Cuando cae: el cartel, y chispitas que salen de detrás, a todo lo ancho -->
+      <!-- Después de tocar la caja: el cartel, y chispitas que salen de detrás, a todo lo ancho -->
       <g class="pista pista-tirar magia">
         <g transform="translate(150 284)"><use href="#destello" fill="#fff3b0"/></g>
         <g transform="translate(28 290)"><use href="#destello" fill="#fff"/></g>
@@ -352,7 +353,7 @@
       <image class="pista pista-tirar" href="img/tira-de-esta.svg" x="-5.5" y="267.5" width="331" height="72.5"/>
 
       <!-- El primer círculo no se ve: hace más fácil acertar con el dedo -->
-      <g id="anilla" class="anilla" transform="translate(160 301)">
+      <g id="anilla" class="asa" data-mecanismo="anilla" transform="translate(160 301)">
         <circle r="38" fill="transparent"/>
         <circle cy="3" r="16" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="8"/>
         <circle r="16" fill="none" stroke="#ff8fb1" stroke-width="8"/>
@@ -363,7 +364,7 @@
       <g id="mano" class="mano"><image href="img/mano.png" filter="url(#sombra-mano)" x="-64.5" y="-110.3" width="129.3" height="105"/></g>
     </svg>
 
-    <button id="tirar" type="button" class="por-mi" aria-label="No puedo, hazlo por mí: abrir la caja">No puedo, hazlo por mí</button>
+    <button id="tirar" type="button" class="por-mi" aria-label="Hazlo por mí: abrir la caja">Hazlo por mí</button>
   </main>
 
   <!-- Vista 3: tarjeta regalo -->
@@ -419,7 +420,7 @@
           </div>
         </div>
 
-        <button id="descubrir" type="button" class="por-mi" aria-label="No puedo, hazlo por mí: rascar" hidden>No puedo, hazlo por mí</button>
+        <button id="descubrir" type="button" class="por-mi" aria-label="Hazlo por mí: rascar" hidden>Hazlo por mí</button>
       </div>
     </article>
 

@@ -1,6 +1,6 @@
 // Una mano que enseña cómo se abre la caja, si nadie toca nada. Vale para cualquier paso:
-// aquí está cuándo sale, cómo llega y cómo se va, y cada paso dice qué hace con ella. El
-// dibujo es img/mano.png.
+// aquí está cómo llega, cómo se va y cada cuánto se repite, y cada paso dice qué hace con
+// ella. El dibujo es img/mano.png.
 
 const PAUSA = 5000; // Milisegundos sin tocar nada hasta que lo repite
 
@@ -12,7 +12,7 @@ const PINZA = -11; // Altura de las yemas de los dedos, desde el centro de lo qu
 
 const SIN_ANIMACIONES = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// El gesto son cuatro funciones del paso:
+// El gesto de un paso son cuatro funciones:
 //   sitio()        dónde tiene que estar la mano, que puede ir cambiando: { x, y }
 //   coger()        cuando ha llegado
 //   mover(tiempo)  hace el gesto, y devuelve los grados que se inclina, o null al acabar
